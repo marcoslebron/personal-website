@@ -33,7 +33,7 @@
     ],
     "lead": "Llevo más de 9 años creando plataformas SaaS, sistemas de salud multi-tenant y microfrontends para un gran retailer de moda de Estados Unidos. Aquí escribo sobre arquitectura, IA aplicada y el oficio de llevar software a producción.",
     "ctaBlog": "Leer el blog",
-    "ctaLetter": "Recibir la carta semanal",
+    "ctaLetter": "Recibir el newsletter semanal",
     "nowTitle": "Ahora mismo",
     "nowBuilding": "Construyendo",
     "nowBuildingText": "Eco, un motor de contenido con IA",
@@ -128,14 +128,14 @@
     "more": "Ver servicios"
   },
   "letter": {
-    "eyebrow": "La carta semanal",
-    "title": "Una carta a la semana. Sin humo y sin spam.",
+    "eyebrow": "Newsletter semanal",
+    "title": "Un boletín a la semana. Sin humo y sin spam.",
     "lead": "Lo que aprendo construyendo con IA y en producción, directo a tu correo.",
     "email": "Tu correo",
     "placeholder": "tu{'@'}correo.com",
     "submit": "Suscribirme",
     "soon": "Próximamente",
-    "soonLead": "Estoy preparando la primera carta. Mientras tanto, sígueme en LinkedIn o lee lo nuevo por RSS.",
+    "soonLead": "Estoy preparando el primer boletín. Mientras tanto, sígueme en LinkedIn o lee lo nuevo por RSS.",
     "soonLinkedin": "Seguir en LinkedIn",
     "soonRss": "Suscribirme por RSS"
   },

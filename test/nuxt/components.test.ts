@@ -68,7 +68,7 @@ describe('ShareBar', () => {
 describe('NewsletterBlock', () => {
   it('says the weekly letter is coming soon until a provider is set', async () => {
     const block = await mountSuspended(NewsletterBlock)
-    expect(block.text()).toContain('Una carta a la semana')
+    expect(block.text()).toContain('Un boletín a la semana')
     expect(block.text()).toContain('Próximamente')
     expect(block.find('form').exists()).toBe(false)
     expect(block.find('a[href="/es/rss.xml"]').exists()).toBe(true)
