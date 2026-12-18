@@ -59,3 +59,12 @@ test('the theme toggle switches to light mode and remembers it', async ({ page, 
   await page.reload()
   await expect(page.locator('html')).toHaveClass(/light/)
 })
+
+test('the agent demo runs a task to the end', async ({ page, goto }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await goto('/es', { waitUntil: 'hydration' })
+  await page.getByRole('button', { name: 'Recuperar un carrito' }).click()
+  await expect(page.getByRole('status').filter({ hasText: 'Listo' })).toBeVisible({ timeout: 15_000 })
+  await expect(page.locator('.log .answer')).toContainText('VUELVE10')
+  await expect(page.getByRole('button', { name: 'Ejecutar' })).toBeEnabled()
+})

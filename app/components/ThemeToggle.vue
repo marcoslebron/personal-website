@@ -3,8 +3,10 @@ const { t } = useI18n()
 const colorMode = useColorMode()
 
 // On the server the visitor's theme isn't known yet, so the label settles after hydration.
+const mounted = ref(false)
+onMounted(() => { mounted.value = true })
 const isDark = computed(() => colorMode.value !== 'light')
-const label = computed(() => (isDark.value ? t('nav.themeLight') : t('nav.themeDark')))
+const label = computed(() => (!mounted.value ? t('nav.theme') : isDark.value ? t('nav.themeLight') : t('nav.themeDark')))
 
 function toggle() {
   colorMode.preference = isDark.value ? 'light' : 'dark'

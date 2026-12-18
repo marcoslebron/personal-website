@@ -15,7 +15,8 @@
     "switchLanguage": "Leer en español",
     "skip": "Skip to content",
     "themeLight": "Switch to light mode",
-    "themeDark": "Switch to dark mode"
+    "themeDark": "Switch to dark mode",
+    "theme": "Change theme"
   },
   "home": {
     "title": "Software that scales. AI that's useful. What I learn, in the open.",
@@ -103,5 +104,42 @@
   "notFound": {
     "title": "This page doesn't exist",
     "back": "Back home"
+  },
+  "agent": {
+    "eyebrow": "Play with an agent",
+    "title": "Give my AI agent a task",
+    "lead": "Type anything or pick an example, and watch it think, use tools and deliver the result step by step.",
+    "inputLabel": "Task for the agent",
+    "placeholder": "E.g. win back an abandoned cart",
+    "run": "Run",
+    "stop": "Stop",
+    "try": "Try:",
+    "tools": "Agent tools",
+    "steps": "Steps",
+    "calls": "Calls",
+    "time": "Time",
+    "empty": "The agent is waiting for a task.",
+    "note": "This is a scripted simulation: it doesn’t call a real AI, so it costs nothing and always works.",
+    "status": {
+      "idle": "Waiting for a task…",
+      "thinking": "Thinking…",
+      "tool": "Using a tool…",
+      "answering": "Writing the answer…",
+      "done": "Done ✓"
+    },
+    "kind": {
+      "task": "Task",
+      "think": "Thinks",
+      "tool": "Tool",
+      "answer": "Result"
+    },
+    "tool": {
+      "search": "Search",
+      "data": "Data",
+      "code": "Code",
+      "tests": "Tests",
+      "message": "Messages",
+      "diagram": "Diagrams"
+    }
   }
 }

@@ -80,6 +80,10 @@ useSeoMeta({
       </div>
     </section>
 
+    <div id="agent" v-reveal class="container section">
+      <AgentPlayground />
+    </div>
+
     <section v-reveal class="container section">
       <div class="section-head">
         <h2>{{ t('home.projects') }}</h2>

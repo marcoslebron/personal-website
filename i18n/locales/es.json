@@ -15,7 +15,8 @@
     "switchLanguage": "Read in English",
     "skip": "Saltar al contenido",
     "themeLight": "Cambiar a modo claro",
-    "themeDark": "Cambiar a modo oscuro"
+    "themeDark": "Cambiar a modo oscuro",
+    "theme": "Cambiar tema"
   },
   "home": {
     "title": "Software que escala. IA que sirve. Lo que aprendo, en abierto.",
@@ -103,5 +104,42 @@
   "notFound": {
     "title": "Esta página no existe",
     "back": "Volver al inicio"
+  },
+  "agent": {
+    "eyebrow": "Juega con un agente",
+    "title": "Dale una tarea a mi agente de IA",
+    "lead": "Escribe lo que quieras o elige un ejemplo, y mira cómo piensa, usa herramientas y entrega el resultado paso a paso.",
+    "inputLabel": "Tarea para el agente",
+    "placeholder": "Ej.: recupera un carrito abandonado",
+    "run": "Ejecutar",
+    "stop": "Detener",
+    "try": "Prueba:",
+    "tools": "Herramientas del agente",
+    "steps": "Pasos",
+    "calls": "Llamadas",
+    "time": "Tiempo",
+    "empty": "El agente está esperando una tarea.",
+    "note": "Es una simulación con guiones: no llama a ninguna IA real, así que no cuesta nada y siempre funciona.",
+    "status": {
+      "idle": "Esperando una tarea…",
+      "thinking": "Pensando…",
+      "tool": "Usando una herramienta…",
+      "answering": "Escribiendo la respuesta…",
+      "done": "Listo ✓"
+    },
+    "kind": {
+      "task": "Tarea",
+      "think": "Piensa",
+      "tool": "Herramienta",
+      "answer": "Resultado"
+    },
+    "tool": {
+      "search": "Búsqueda",
+      "data": "Datos",
+      "code": "Código",
+      "tests": "Tests",
+      "message": "Mensajes",
+      "diagram": "Diagramas"
+    }
   }
 }
