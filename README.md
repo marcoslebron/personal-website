@@ -4,47 +4,39 @@ This is the repository for my personal portfolio, engineering blog, and case stu
 
 ## 🚀 Tech Stack
 
-- **Framework:** [Nuxt](https://nuxt.com/) (Vue 3, SSR, API Routes)
-- **Content Management:** [Nuxt Content](https://content.nuxt.com/) (Markdown-based, Zod schemas)
-- **Styling:** Vanilla CSS / Modern UI Patterns
-- **Deployment:** Vercel / AWS (configurable)
+- **Framework:** [Nuxt 4](https://nuxt.com/) (Vue 3, SSR) on Netlify
+- **Content:** [Nuxt Content](https://content.nuxt.com/) with one collection per language
+- **Languages:** [@nuxtjs/i18n](https://i18n.nuxtjs.org/), Spanish at `/es` and English at `/en`
+- **Styling:** plain CSS with design tokens (see `design_guide.md`)
+- **Tests:** Vitest for helpers, content and components; Playwright for the main flows
 
-## 🏗️ Project Structure
+## ✍️ Writing a post
 
-- `/app/pages`: Application routing (Home, Projects, Case Studies, Writing, About)
-- `/content`: Markdown-based content split into `projects/`, `case-studies/`, `writing/`, and `blog/`
-- `/content.config.ts`: Nuxt Content v3 configurations and custom Zod schemas for structured frontmatter
-- `design_guide.md`: Core system architecture and UI aesthetics
+1. Add `content/es/blog/<slug-en-español>.md` and `content/en/blog/<english-slug>.md`.
+2. Give both the same `translationKey` so the language switch links them:
+
+```yaml
+---
+title: Mi artículo
+description: Una frase que se verá al compartirlo.
+date: 2026-12-18
+tags: [ia, arquitectura]
+translationKey: my-post
+draft: false
+---
+```
+
+Each post gets its share image (`/og/<lang>/blog/<slug>.png`), RSS entry (`/<lang>/rss.xml`) and sitemap entry automatically at build time. Projects work the same way under `content/<lang>/projects/`.
+
+## 📬 Newsletter
+
+The sign-up form saves addresses with Netlify Forms (Forms tab in Netlify). To send them to a newsletter tool instead, set `NUXT_PUBLIC_NEWSLETTER_ACTION` to its form URL, for example a Buttondown embed URL.
 
 ## 💻 Local Development
 
-1. **Install dependencies:**
-   ```bash
-   npm install
-   # or
-   bun install
-   ```
-
-2. **Start the development server:**
-   ```bash
-   npm run dev
-   # or
-   bun run dev
-   ```
-
-3. **Open the application:**
-   Visit `http://localhost:3000` in your browser.
-
-## 📦 Production Build
-
-To build the project for production:
-
 ```bash
-npm run build
-# Or to preview locally:
-npm run preview
+bun install
+bun run dev        # http://localhost:3000
+bun run test       # unit and component tests
+bun run test:e2e   # browser tests (builds the app first)
 ```
-
-## 📝 License
-
-Designed and developed by Marcos Lebron. All content and case studies are proprietary. Code structure is available for educational reference.

@@ -1,31 +1,46 @@
-# Visual Identity Guide
+# Visual identity: «Editorial nocturno»
 
-## Color Palette
+Black ground, wine red for large surfaces, one bright accent for actions.
+Tokens live in `app/assets/css/main.css`. The design canvas with both palettes is at
+https://claude.ai/artifact/4uS8L3roWJBifdN7ufrpob
 
-| Core Identity | Hex Code | Purpose |
+## Color
+
+| Token | Hex | Use |
 | :--- | :--- | :--- |
-| **Background principal** | `#0B1020` | Main application background. |
-| **Background secundario** | `#121A2B` | Secondary containers, cards, and elevated surfaces. |
-| **Bordes / líneas** | `#243046` | Dividers, subtle borders, and lines. |
-| **Texto principal** | `#F3F7FF` | Primary headings and prominent text. |
-| **Texto secundario** | `#AAB6CC` | Body text, descriptions, and labels. |
-| **Accent principal** | `#4F8CFF` | Primary actions, outlined buttons, links. |
-| **Accent hover** | `#76A8FF` | Hover states for primary actions. |
-| **Tag background** | `#16233A` | Background for small tags or badges. |
-| **Glow suave** | `rgba(79, 140, 255, 0.18)` | Soft drop shadows for interactive elements. |
+| `--bg` | `#0A0708` | Page background (warm black) |
+| `--bg-elevated` | `#151012` | Cards, code blocks, share bar |
+| `--line` | `#2B2023` | Borders and dividers |
+| `--text` | `#F5EFEF` | Headings and main text |
+| `--text-soft` | `#CFC3C5` | Lead paragraphs |
+| `--text-muted` | `#B9AAAD` | Labels, metadata |
+| `--wine` | `#7A1626` | Featured post, newsletter block, share images |
+| `--accent` | `#EF4452` | Buttons, links, highlights (palette A) |
+| `--tag-bg` / `--tag-text` | `#3A0F18` / `#F7B9C0` | Tags |
 
-## Typography
+Palette B swaps the accent for mamey: `--accent: #FF8261`, `--accent-hover: #FFA084`, `--tag-text: #FFC2AF`.
+Text on `--wine` is white or `--wine-ink` (`#F7DADD`). Every text pair above passes WCAG AA.
 
-- **Navigation Bar:** Montserrat, Light (Weight `200`)
-- **General Content:** Montserrat, Regular (Weight `400`)
-- **Titles/Headings:** Libertinus Serif Display (`font-weight: normal`)
+## Type
 
-## UI Element Styles
+- **Instrument Serif** for headings, quotes and share images.
+- **Inter Tight** (400/500/600) for body text.
+- **JetBrains Mono** for code, dates, tags and small labels (uppercase, wide tracking).
 
-### Primary Buttons (Contact Button)
-- **Default State:** Outlined with `1px solid var(--accent-primary)`. Text color matches the border. Background is transparent.
-- **Hover State:** Background transitions to the navbar highlight gradient (`linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)`). Border becomes transparent. Features a subtle upward shift (`transform: translateY(-1px)`) and gains a drop shadow using the `Glow suave` active state.
+## Components
 
-### Navigation Links
-- Regular links use `Texto secundario` at `font-weight: 200`.
-- Hover and Active states transition to `Texto principal` and reveal a gradient underline (`linear-gradient(90deg, #6366f1, #a855f7)`) that expands from 0% to 100% width.
+- **Primary button:** accent fill, black text, pill shape, lifts 1px on hover.
+- **Ghost button:** `--wine-tint` fill with a wine border.
+- **Cards:** `--bg-elevated`, 20px radius, lift 4px and turn the border wine on hover.
+- **Links:** the underline grows from left to right in the accent color (`.link-grow`).
+
+## Motion
+
+- The home headline enters word by word; page titles rise 14px over 0.7s.
+- Sections fade up the first time they scroll into view (`v-reveal`).
+- A wine/accent bar shows reading progress on articles; a slow ticker shows the stack.
+- Everything stops under `prefers-reduced-motion: reduce`.
+
+## Voice
+
+Direct, technical and close, in the first person. Spanish and English are written, not machine-translated.

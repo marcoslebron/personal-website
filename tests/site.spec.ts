@@ -1,0 +1,51 @@
+import { expect, test } from '@nuxt/test-utils/playwright'
+
+test.use({ locale: 'es-ES' })
+
+test('the root sends Spanish visitors to /es', async ({ page, goto }) => {
+  await goto('/', { waitUntil: 'hydration' })
+  await expect(page).toHaveURL(/\/es$/)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName(/Software que escala/)
+})
+
+test('an article links to its translation, not to a missing page', async ({ page, goto }) => {
+  await goto('/es/blog/como-la-ia-cambio-mi-flujo-de-desarrollo', { waitUntil: 'hydration' })
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Cómo la IA cambió mi flujo de desarrollo')
+  await page.getByRole('banner').getByRole('link', { name: 'Read in English' }).click()
+  await expect(page).toHaveURL(/\/en\/blog\/how-ai-changed-my-development-workflow$/)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('How AI changed my development workflow')
+})
+
+test('articles carry share tags and buttons', async ({ page, goto }) => {
+  await goto('/en/blog/designing-scalable-react-applications', { waitUntil: 'hydration' })
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /\/og\/en\/blog\/designing-scalable-react-applications\.png$/)
+  await expect(page.locator('link[hreflang="es"]')).toHaveAttribute('href', /\/es\/blog\/disenar-aplicaciones-react-que-escalan$/)
+  await expect(page.getByRole('link', { name: 'Share on LinkedIn' }).first()).toBeVisible()
+})
+
+test('tags filter the blog', async ({ page, goto }) => {
+  await goto('/es/blog/tag/arquitectura', { waitUntil: 'hydration' })
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Artículos sobre #arquitectura')
+  await expect(page.getByRole('heading', { level: 3 })).toHaveCount(1)
+})
+
+test('RSS and sitemap are served', async ({ request }) => {
+  const rss = await request.get('/en/rss.xml')
+  expect(rss.headers()['content-type']).toContain('application/rss+xml')
+  expect(await rss.text()).toContain('<title>How AI changed my development workflow</title>')
+  const sitemap = await request.get('/sitemap.xml')
+  expect(await sitemap.text()).toContain('/es/projects/cartcloser')
+})
+
+test('old URLs redirect to the new blog', async ({ page, goto }) => {
+  await goto('/writing/how-ai-changed-my-development-workflow', { waitUntil: 'hydration' })
+  await expect(page).toHaveURL(/\/en\/blog\/how-ai-changed-my-development-workflow$/)
+})
+
+test('the mobile menu opens', async ({ page, goto }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await goto('/es', { waitUntil: 'hydration' })
+  await page.getByRole('button', { name: 'Menú' }).click()
+  await page.getByRole('link', { name: 'Proyectos', exact: true }).click()
+  await expect(page).toHaveURL(/\/es\/projects$/)
+})
