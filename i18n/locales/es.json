@@ -88,8 +88,10 @@
     "email": "Tu correo",
     "placeholder": "tu{'@'}correo.com",
     "submit": "Suscribirme",
-    "thanks": "¡Listo! Te escribiré cuando salga la próxima carta.",
-    "error": "No se pudo enviar. Inténtalo de nuevo en un momento."
+    "soon": "Próximamente",
+    "soonLead": "Estoy preparando la primera carta. Mientras tanto, sígueme en LinkedIn o lee lo nuevo por RSS.",
+    "soonLinkedin": "Seguir en LinkedIn",
+    "soonRss": "Suscribirme por RSS"
   },
   "share": {
     "title": "¿Te sirvió? Compártelo.",

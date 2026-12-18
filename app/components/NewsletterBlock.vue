@@ -2,29 +2,6 @@
 const { t, locale } = useI18n()
 const id = useId()
 const { newsletterAction } = useRuntimeConfig().public
-
-const email = ref('')
-const status = ref<'idle' | 'sending' | 'done' | 'error'>('idle')
-
-// With NUXT_PUBLIC_NEWSLETTER_ACTION set (for example a Buttondown embed URL) the form posts there.
-// Otherwise the address is stored with Netlify Forms (see public/__forms.html).
-async function submit(event: Event) {
-  if (newsletterAction) return // let the browser post to the provider
-  event.preventDefault()
-  status.value = 'sending'
-  try {
-    const body = new URLSearchParams({ 'form-name': 'newsletter', 'email': email.value, 'locale': locale.value, 'company': '' })
-    const res = await fetch('/__forms.html', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: body.toString(),
-    })
-    status.value = res.ok ? 'done' : 'error'
-  }
-  catch {
-    status.value = 'error'
-  }
-}
 </script>
 
 <template>
@@ -34,20 +11,21 @@ async function submit(event: Event) {
       <h2 id="letter-title">{{ t('letter.title') }}</h2>
       <p>{{ t('letter.lead') }}</p>
     </div>
-    <p v-if="status === 'done'" class="done" role="status">{{ t('letter.thanks') }}</p>
-    <form
-      v-else
-      class="form"
-      :action="newsletterAction || undefined"
-      method="post"
-      :target="newsletterAction ? '_blank' : undefined"
-      @submit="submit"
-    >
+    <!-- Until a newsletter provider is chosen, the box says "coming soon".
+         Set NUXT_PUBLIC_NEWSLETTER_ACTION to the provider's form URL to show the sign-up form. -->
+    <form v-if="newsletterAction" class="form" :action="newsletterAction" method="post" target="_blank">
       <label :for="id" class="sr-only">{{ t('letter.email') }}</label>
-      <input :id="id" v-model="email" name="email" type="email" required autocomplete="email" :placeholder="t('letter.placeholder')">
-      <button type="submit" class="btn" :disabled="status === 'sending'">{{ t('letter.submit') }}</button>
-      <p v-if="status === 'error'" class="error" role="alert">{{ t('letter.error') }}</p>
+      <input :id="id" name="email" type="email" required autocomplete="email" :placeholder="t('letter.placeholder')">
+      <button type="submit" class="btn">{{ t('letter.submit') }}</button>
     </form>
+    <div v-else class="soon">
+      <span class="badge"><span class="dot" aria-hidden="true" />{{ t('letter.soon') }}</span>
+      <p>{{ t('letter.soonLead') }}</p>
+      <div class="links">
+        <a class="btn" href="https://linkedin.com/in/marcos-lebron" rel="me noopener" target="_blank">{{ t('letter.soonLinkedin') }}</a>
+        <a class="rss" :href="`/${locale}/rss.xml`">{{ t('letter.soonRss') }}</a>
+      </div>
+    </div>
   </section>
 </template>
 
@@ -71,9 +49,19 @@ async function submit(event: Event) {
   background: var(--wine-deep); border: 1px solid #A84453; border-radius: 999px;
 }
 .form input::placeholder { color: var(--wine-ink-soft); opacity: .8; }
-.form .btn { background: #0A0708; color: #fff; font-weight: 600; min-height: 52px; }
-.form .btn:hover { background: #000; }
-.form .btn:disabled { opacity: .6; cursor: progress; }
-.done { flex: 1 1 340px; margin: 0; font-family: var(--font-display); font-size: 30px; }
-.error { flex-basis: 100%; margin: 0; color: #fff; font-size: 14px; }
+.btn { background: #0A0708; color: #fff; font-weight: 600; min-height: 52px; }
+.btn:hover { background: #000; }
+.soon { flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 8px 16px; border-radius: 999px;
+  background: var(--wine-deep); border: 1px solid #A84453;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: pulse 1.8s ease-in-out infinite; }
+.soon p { margin: 0; color: var(--wine-ink); font-size: 16px; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
+.rss { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+@keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7); } }
+@media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
 </style>

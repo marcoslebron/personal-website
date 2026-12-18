@@ -30,7 +30,7 @@ Each post gets its share image (`/og/<lang>/blog/<slug>.png`), RSS entry (`/<lan
 
 ## 📬 Newsletter
 
-The weekly letter's sign-up form saves addresses with Netlify Forms (Forms tab in Netlify). To send them to a newsletter tool instead, set `NUXT_PUBLIC_NEWSLETTER_ACTION` to its form URL, for example a Buttondown embed URL.
+Until a newsletter provider is chosen (Substack or Beehiiv), the weekly letter box shows "Coming soon" with links to LinkedIn and RSS. To turn on the sign-up form, set `NUXT_PUBLIC_NEWSLETTER_ACTION` to the provider's form URL.
 
 ## 💻 Local Development
 

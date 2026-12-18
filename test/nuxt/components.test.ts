@@ -66,12 +66,12 @@ describe('ShareBar', () => {
 })
 
 describe('NewsletterBlock', () => {
-  it('has a labelled, required email field', async () => {
+  it('says the weekly letter is coming soon until a provider is set', async () => {
     const block = await mountSuspended(NewsletterBlock)
-    const input = block.find('input[type="email"]')
-    expect(input.attributes('required')).toBeDefined()
-    expect(block.find(`label[for="${input.attributes('id')}"]`).text()).toBe('Tu correo')
     expect(block.text()).toContain('Una carta a la semana')
+    expect(block.text()).toContain('Próximamente')
+    expect(block.find('form').exists()).toBe(false)
+    expect(block.find('a[href="/es/rss.xml"]').exists()).toBe(true)
   })
 })
 
