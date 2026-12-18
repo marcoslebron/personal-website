@@ -33,3 +33,6 @@ test-results/
 
 # Local Netlify folder
 .netlify
+
+# Share images drawn at build time
+public/og/

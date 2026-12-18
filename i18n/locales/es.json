@@ -17,7 +17,16 @@
   },
   "home": {
     "title": "Software que escala. IA que sirve. Lo que aprendo, en abierto.",
-    "headline": ["Software", "que", "escala.", "IA", "que", "sirve.", "Lo que aprendo,", "en abierto."],
+    "headline": [
+      "Software",
+      "que",
+      "escala.",
+      "IA",
+      "que",
+      "sirve.",
+      "Lo que aprendo,",
+      "en abierto."
+    ],
     "lead": "Llevo más de 9 años creando plataformas SaaS, sistemas de salud multi-tenant y microfrontends para equipos como el de Nordstrom. Aquí escribo sobre arquitectura, IA aplicada y el oficio de llevar software a producción.",
     "ctaBlog": "Leer el blog",
     "ctaLetter": "Recibir la carta mensual",
@@ -34,10 +43,22 @@
     "projects": "Proyectos",
     "allProjects": "Ver todos los proyectos",
     "stats": [
-      { "value": "9+", "label": "años construyendo software en remoto" },
-      { "value": "100k+", "label": "entidades en una plataforma Nuxt que lideré" },
-      { "value": "30%+", "label": "mejor carga y SEO con render en servidor" },
-      { "value": "−40%", "label": "errores de UI tras migrar a React" }
+      {
+        "value": "9+",
+        "label": "años construyendo software en remoto"
+      },
+      {
+        "value": "100k+",
+        "label": "entidades en una plataforma Nuxt que lideré"
+      },
+      {
+        "value": "30%+",
+        "label": "mejor carga y SEO con render en servidor"
+      },
+      {
+        "value": "−40%",
+        "label": "errores de UI tras migrar a React"
+      }
     ]
   },
   "blog": {
@@ -63,7 +84,9 @@
     "lead": "Lo que aprendo construyendo con IA y en producción, directo a tu correo.",
     "email": "Tu correo",
     "placeholder": "tu{'@'}correo.com",
-    "submit": "Suscribirme"
+    "submit": "Suscribirme",
+    "thanks": "¡Listo! Te escribiré cuando salga la próxima carta.",
+    "error": "No se pudo enviar. Inténtalo de nuevo en un momento."
   },
   "share": {
     "title": "¿Te sirvió? Compártelo.",

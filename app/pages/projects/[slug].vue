@@ -3,6 +3,7 @@ const { t, locale } = useI18n()
 const route = useRoute()
 const localePath = useLocalePath()
 const setI18nParams = useSetI18nParams()
+const { siteUrl } = useRuntimeConfig().public
 
 const { data: project } = await useAsyncData(`project-${route.path}`, () =>
   queryCollection(projectsCollection(locale.value)).path(route.path).first())
@@ -28,6 +29,7 @@ useSeoMeta({
   description: () => project.value!.description,
   ogTitle: () => project.value!.title,
   ogDescription: () => project.value!.description,
+  ogImage: () => `${siteUrl}/og/${locale.value}/projects/${slugOf(project.value!.path)}.png`,
 })
 </script>
 

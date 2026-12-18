@@ -42,6 +42,9 @@ useSeoMeta({
   ogTitle: () => post.value!.title,
   ogDescription: () => post.value!.description,
   ogUrl: () => url.value,
+  ogImage: () => `${siteUrl}/og/${locale.value}/blog/${slugOf(post.value!.path)}.png`,
+  ogImageAlt: () => post.value!.title,
+  twitterImage: () => `${siteUrl}/og/${locale.value}/blog/${slugOf(post.value!.path)}.png`,
   articlePublishedTime: () => post.value!.date,
   articleTag: () => post.value!.tags,
 })

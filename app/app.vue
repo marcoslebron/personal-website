@@ -1,16 +1,26 @@
 <script setup lang="ts">
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const head = useLocaleHead()
 
 useHead(() => ({
   htmlAttrs: { lang: head.value.htmlAttrs?.lang },
-  link: [...(head.value.link || [])],
+  link: [
+    ...(head.value.link || []),
+    { rel: 'alternate', type: 'application/rss+xml', title: 'Marcos Lebrón · Blog', href: `/${locale.value}/rss.xml` },
+  ],
   meta: [...(head.value.meta || [])],
   titleTemplate: (title?: string) => (title ? `${title} · Marcos Lebrón` : `Marcos Lebrón · ${t('site.role')}`),
 }))
 
+const { siteUrl } = useRuntimeConfig().public
+const route = useRoute()
+
 useSeoMeta({
   description: () => t('site.description'),
+  ogImage: () => `${siteUrl}/og/${locale.value}/default.png`,
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  ogUrl: () => `${siteUrl}${route.path}`,
   ogSiteName: 'Marcos Lebrón',
   twitterCard: 'summary_large_image',
 })
