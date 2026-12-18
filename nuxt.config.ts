@@ -5,6 +5,7 @@ export default defineNuxtConfig({
   modules: [
     '@nuxt/content',
     '@nuxtjs/i18n',
+    '@nuxtjs/color-mode',
     '@nuxt/test-utils/module',
     '@netlify/nuxt',
   ],
@@ -15,9 +16,9 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      htmlAttrs: { class: 'dark' },
       meta: [
-        { name: 'theme-color', content: '#0A0708' },
+        { name: 'theme-color', content: '#0A0708', media: '(prefers-color-scheme: dark)' },
+        { name: 'theme-color', content: '#FBF7F6', media: '(prefers-color-scheme: light)' },
       ],
       link: [
         { rel: 'icon', href: '/favicon.ico' },
@@ -37,6 +38,15 @@ export default defineNuxtConfig({
       // Form endpoint for the monthly letter (e.g. a Buttondown embed URL). Set NUXT_PUBLIC_NEWSLETTER_ACTION.
       newsletterAction: '',
     },
+  },
+
+  // Dark by default (the brand look); follows the system when it asks for light,
+  // and remembers the visitor's choice from the header toggle.
+  colorMode: {
+    preference: 'system',
+    fallback: 'dark',
+    classSuffix: '',
+    storageKey: 'ml-theme',
   },
 
   i18n: {

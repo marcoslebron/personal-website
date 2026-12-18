@@ -8,7 +8,7 @@ Soy Marcos Lebrón, ingeniero de software full-stack en Santo Domingo, Repúblic
 ## Lo que he hecho
 
 - **EZRx Technologies:** modernicé una plataforma multi-tenant de recetas digitales con ASP.NET Core 9, Next.js y Azure.
-- **EPAM Systems (Nordstrom):** ayudé a diseñar una plataforma enterprise de microfrontends, construí herramientas y componentes compartidos y fui mentor de otros ingenieros.
+- **EPAM Systems:** ayudé a diseñar la plataforma enterprise de microfrontends de un gran retailer de moda de Estados Unidos, construí herramientas y componentes compartidos y fui mentor de otros ingenieros.
 - **CommonShare:** lideré la arquitectura frontend en Vue/Nuxt de una plataforma con más de 100.000 entidades de certificación de sostenibilidad, y mejoré el SEO y la carga en más de un 30 % con render en servidor.
 - **Workspoke:** migré una interfaz de facturación de JavaScript heredado a React y reduje un 40 % los errores reportados.
 

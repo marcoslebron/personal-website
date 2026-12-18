@@ -18,6 +18,8 @@ https://claude.ai/artifact/4uS8L3roWJBifdN7ufrpob
 | `--accent` | `#EF4452` | Buttons, links, highlights (palette A) |
 | `--tag-bg` / `--tag-text` | `#3A0F18` / `#F7B9C0` | Tags |
 
+**Light mode** (`html.light`, header toggle, follows the system by default): paper `#FBF7F6`, white cards, text `#1A1214`, the same wine, and a deeper accent `#C8202F` so links keep AA contrast on light backgrounds.
+
 Palette B swaps the accent for mamey: `--accent: #FF8261`, `--accent-hover: #FFA084`, `--tag-text: #FFC2AF`.
 Text on `--wine` is white or `--wine-ink` (`#F7DADD`). Every text pair above passes WCAG AA.
 

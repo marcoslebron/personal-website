@@ -13,7 +13,9 @@
     "menu": "Menú",
     "close": "Cerrar menú",
     "switchLanguage": "Read in English",
-    "skip": "Saltar al contenido"
+    "skip": "Saltar al contenido",
+    "themeLight": "Cambiar a modo claro",
+    "themeDark": "Cambiar a modo oscuro"
   },
   "home": {
     "title": "Software que escala. IA que sirve. Lo que aprendo, en abierto.",
@@ -27,9 +29,9 @@
       "Lo que aprendo,",
       "en abierto."
     ],
-    "lead": "Llevo más de 9 años creando plataformas SaaS, sistemas de salud multi-tenant y microfrontends para equipos como el de Nordstrom. Aquí escribo sobre arquitectura, IA aplicada y el oficio de llevar software a producción.",
+    "lead": "Llevo más de 9 años creando plataformas SaaS, sistemas de salud multi-tenant y microfrontends para un gran retailer de moda de Estados Unidos. Aquí escribo sobre arquitectura, IA aplicada y el oficio de llevar software a producción.",
     "ctaBlog": "Leer el blog",
-    "ctaLetter": "Recibir la carta mensual",
+    "ctaLetter": "Recibir la carta semanal",
     "nowTitle": "Ahora mismo",
     "nowBuilding": "Construyendo",
     "nowBuildingText": "CartCloser, recuperación de carritos de Shopify por WhatsApp",
@@ -79,8 +81,8 @@
     "back": "Volver a proyectos"
   },
   "letter": {
-    "eyebrow": "La carta mensual",
-    "title": "Una carta al mes. Sin humo y sin spam.",
+    "eyebrow": "La carta semanal",
+    "title": "Una carta a la semana. Sin humo y sin spam.",
     "lead": "Lo que aprendo construyendo con IA y en producción, directo a tu correo.",
     "email": "Tu correo",
     "placeholder": "tu{'@'}correo.com",

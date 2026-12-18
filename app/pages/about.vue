@@ -38,7 +38,7 @@ useSeoMeta({
 .head { flex: 1 1 280px; display: flex; flex-direction: column; gap: 20px; align-self: flex-start; }
 .head h1 { font-size: clamp(52px, 8vw, 96px); animation: rise .7s var(--ease-out) both; }
 .links { display: flex; flex-wrap: wrap; gap: 20px; font-size: 15px; }
-.prose { flex: 999 1 520px; min-width: 0; max-width: 720px; font-size: 19px; line-height: 1.75; color: #E6DCDE; }
+.prose { flex: 999 1 520px; min-width: 0; max-width: 720px; font-size: 19px; line-height: 1.75; color: var(--text-body); }
 .prose :deep(p:first-child) { font-size: 23px; line-height: 1.5; color: var(--text); }
 .prose :deep(h2) { font-size: 34px; color: var(--text); margin: 40px 0 14px; }
 .prose :deep(h2 a) { color: inherit; text-decoration: none; }

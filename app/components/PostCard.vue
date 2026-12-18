@@ -27,10 +27,10 @@ const minutes = computed(() => readingMinutes(props.post.rawbody))
 .desc { margin: 0; font-size: 15px; line-height: 1.55; color: var(--text-muted); }
 .date { margin-top: auto; font-family: var(--font-mono); font-size: 12px; color: var(--text-faint); }
 
-.featured { background: var(--wine); border-color: var(--wine); padding: 36px; min-height: 300px; justify-content: space-between; }
+.featured { background: var(--wine); border-color: var(--wine); color: #fff; padding: 36px; min-height: 300px; justify-content: space-between; }
 .featured .meta { color: var(--wine-ink-soft); }
 .featured .title { font-size: clamp(34px, 4vw, 46px); }
 .featured .desc { font-size: 17px; color: var(--wine-ink); }
 .featured .date { color: var(--wine-ink-soft); margin-top: 0; }
-a.featured:hover { border-color: var(--accent); }
+a.featured:hover { border-color: var(--accent); color: #fff; }
 </style>

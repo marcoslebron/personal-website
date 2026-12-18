@@ -49,3 +49,13 @@ test('the mobile menu opens', async ({ page, goto }) => {
   await page.getByRole('link', { name: 'Proyectos', exact: true }).click()
   await expect(page).toHaveURL(/\/es\/projects$/)
 })
+
+test('the theme toggle switches to light mode and remembers it', async ({ page, goto }) => {
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await goto('/es', { waitUntil: 'hydration' })
+  await expect(page.locator('html')).toHaveClass(/dark/)
+  await page.getByRole('button', { name: 'Cambiar a modo claro' }).click()
+  await expect(page.locator('html')).toHaveClass(/light/)
+  await page.reload()
+  await expect(page.locator('html')).toHaveClass(/light/)
+})

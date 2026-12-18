@@ -13,7 +13,9 @@
     "menu": "Menu",
     "close": "Close menu",
     "switchLanguage": "Leer en español",
-    "skip": "Skip to content"
+    "skip": "Skip to content",
+    "themeLight": "Switch to light mode",
+    "themeDark": "Switch to dark mode"
   },
   "home": {
     "title": "Software that scales. AI that's useful. What I learn, in the open.",
@@ -27,9 +29,9 @@
       "What I learn,",
       "in the open."
     ],
-    "lead": "For 9+ years I've built SaaS platforms, multi-tenant healthcare systems and microfrontends for teams like Nordstrom's. Here I write about architecture, applied AI and the craft of shipping software to production.",
+    "lead": "For 9+ years I've built SaaS platforms, multi-tenant healthcare systems and microfrontends for a major US fashion retailer. Here I write about architecture, applied AI and the craft of shipping software to production.",
     "ctaBlog": "Read the blog",
-    "ctaLetter": "Get the monthly letter",
+    "ctaLetter": "Get the weekly letter",
     "nowTitle": "Right now",
     "nowBuilding": "Building",
     "nowBuildingText": "CartCloser, Shopify cart recovery over WhatsApp",
@@ -79,8 +81,8 @@
     "back": "Back to projects"
   },
   "letter": {
-    "eyebrow": "The monthly letter",
-    "title": "One letter a month. No hype, no spam.",
+    "eyebrow": "The weekly letter",
+    "title": "One letter a week. No hype, no spam.",
     "lead": "What I learn building with AI and in production, straight to your inbox.",
     "email": "Your email",
     "placeholder": "you{'@'}email.com",

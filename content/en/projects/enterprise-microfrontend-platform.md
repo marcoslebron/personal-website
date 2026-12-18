@@ -1,7 +1,7 @@
 ---
 title: Enterprise microfrontend platform
-description: Integration patterns, shared components and observability for the frontend teams of a large retailer.
-kind: EPAM Systems · Nordstrom
+description: Integration patterns, shared components and observability for the frontend teams of a major US fashion retailer.
+kind: EPAM Systems · US fashion retail
 stack: [React, TypeScript, MUI, Storybook, Kong, Datadog, Playwright]
 order: 3
 translationKey: microfrontend-platform
@@ -9,7 +9,7 @@ translationKey: microfrontend-platform
 
 ## Context
 
-At EPAM I worked with Nordstrom for four years, helping design its enterprise microfrontend platform and the patterns teams use to plug into it. I coordinated with the architecture group and helped onboard new teams.
+Through EPAM I spent four years with a major US fashion retailer, helping design its enterprise microfrontend platform and the patterns teams use to plug into it. I coordinated with the architecture group and helped onboard new teams.
 
 ## What I worked on
 

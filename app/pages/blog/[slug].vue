@@ -138,7 +138,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 .author { font-weight: 500; }
 .meta { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
 
-.prose { font-size: 19px; line-height: 1.75; color: #E6DCDE; }
+.prose { font-size: 19px; line-height: 1.75; color: var(--text-body); }
 .prose :deep(h2) { font-size: 36px; line-height: 1.15; color: var(--text); margin: 48px 0 16px; }
 .prose :deep(h3) { font-family: var(--font-body); font-weight: 600; font-size: 20px; margin: 32px 0 12px; }
 .prose :deep(h2 a), .prose :deep(h3 a) { color: inherit; text-decoration: none; }

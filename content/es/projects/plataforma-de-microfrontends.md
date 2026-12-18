@@ -1,7 +1,7 @@
 ---
 title: Plataforma de microfrontends enterprise
-description: Patrones de integración, componentes compartidos y observabilidad para los equipos de frontend de un gran retailer.
-kind: EPAM Systems · Nordstrom
+description: Patrones de integración, componentes compartidos y observabilidad para los equipos de frontend de un gran retailer de moda de Estados Unidos.
+kind: EPAM Systems · Retail de moda en EE. UU.
 stack: [React, TypeScript, MUI, Storybook, Kong, Datadog, Playwright]
 order: 3
 translationKey: microfrontend-platform
@@ -9,7 +9,7 @@ translationKey: microfrontend-platform
 
 ## Contexto
 
-En EPAM trabajé cuatro años con Nordstrom, ayudando a diseñar su plataforma enterprise de microfrontends y los patrones que usan los equipos para integrarse. Coordiné con el grupo de arquitectura y ayudé a incorporar equipos nuevos.
+A través de EPAM trabajé cuatro años con un gran retailer de moda de Estados Unidos, ayudando a diseñar su plataforma enterprise de microfrontends y los patrones que usan los equipos para integrarse. Coordiné con el grupo de arquitectura y ayudé a incorporar equipos nuevos.
 
 ## En qué trabajé
 

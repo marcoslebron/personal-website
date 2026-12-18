@@ -46,7 +46,7 @@ const tags = computed(() => [...new Set((everything.value ?? []).flatMap(p => p.
 .head h1 { font-size: clamp(52px, 8vw, 96px); animation: rise .7s var(--ease-out) both; }
 .lead { margin: 0; font-size: 19px; color: var(--text-soft); }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.tag.on { background: var(--accent); color: var(--bg); }
+.tag.on { background: var(--accent); color: var(--on-accent); }
 .rss { margin-left: 8px; font-size: 14px; }
 .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
 .empty { color: var(--text-muted); }

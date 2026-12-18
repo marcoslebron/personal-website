@@ -54,6 +54,7 @@ async function submit(event: Event) {
 <style scoped>
 .letter {
   background: var(--wine);
+  color: #fff;
   border-radius: 28px;
   padding: clamp(28px, 5vw, 56px);
   display: flex; flex-wrap: wrap; gap: 32px 40px; align-items: center; justify-content: space-between;
@@ -70,7 +71,7 @@ async function submit(event: Event) {
   background: var(--wine-deep); border: 1px solid #A84453; border-radius: 999px;
 }
 .form input::placeholder { color: var(--wine-ink-soft); opacity: .8; }
-.form .btn { background: var(--bg); color: #fff; font-weight: 600; min-height: 52px; }
+.form .btn { background: #0A0708; color: #fff; font-weight: 600; min-height: 52px; }
 .form .btn:hover { background: #000; }
 .form .btn:disabled { opacity: .6; cursor: progress; }
 .done { flex: 1 1 340px; margin: 0; font-family: var(--font-display); font-size: 30px; }

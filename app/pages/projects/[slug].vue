@@ -54,7 +54,7 @@ useSeoMeta({
 .head h1 { font-size: clamp(44px, 6vw, 72px); animation: rise .7s var(--ease-out) both; }
 .lead { margin: 0; font-size: 21px; line-height: 1.5; color: var(--text-soft); }
 .stack { display: flex; flex-wrap: wrap; gap: 8px; }
-.prose { font-size: 18px; line-height: 1.75; color: #E6DCDE; }
+.prose { font-size: 18px; line-height: 1.75; color: var(--text-body); }
 .prose :deep(h2) { font-size: 34px; color: var(--text); margin: 40px 0 14px; }
 .prose :deep(h3) { font-family: var(--font-body); font-weight: 600; font-size: 20px; margin: 28px 0 10px; }
 .prose :deep(h2 a), .prose :deep(h3 a) { color: inherit; text-decoration: none; }

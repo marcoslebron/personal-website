@@ -26,6 +26,7 @@ const other = computed(() => (locale.value === 'es' ? 'en' : 'es'))
         <NuxtLink v-for="link in links" :key="link.to" :to="link.to" class="link-grow nav-link">
           {{ link.label }}
         </NuxtLink>
+        <ThemeToggle />
         <span class="lang">
           <span class="lang-current" aria-current="true">{{ locale.toUpperCase() }}</span>
           <span aria-hidden="true">/</span>
@@ -54,12 +55,12 @@ const other = computed(() => (locale.value === 'es' ? 'en' : 'es'))
 <style scoped>
 .site-header {
   position: sticky; top: 0; z-index: 20;
-  background: rgba(10, 7, 8, .82);
+  background: var(--header-bg);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid transparent;
 }
-.skip { position: absolute; left: -999px; top: 8px; background: var(--accent); color: var(--bg); padding: 8px 14px; border-radius: 8px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--accent); color: var(--on-accent); padding: 8px 14px; border-radius: 8px; }
 .skip:focus { left: 16px; }
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; }
 .brand { font-family: var(--font-display); font-size: 26px; color: var(--text); text-decoration: none; }

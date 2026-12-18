@@ -5,6 +5,7 @@ import ProjectCard from '~/components/ProjectCard.vue'
 import ShareBar from '~/components/ShareBar.vue'
 import NewsletterBlock from '~/components/NewsletterBlock.vue'
 import SiteHeader from '~/components/SiteHeader.vue'
+import ThemeToggle from '~/components/ThemeToggle.vue'
 
 // The test browser reports English; these tests check the Spanish (default) copy.
 beforeAll(async () => {
@@ -70,7 +71,7 @@ describe('NewsletterBlock', () => {
     const input = block.find('input[type="email"]')
     expect(input.attributes('required')).toBeDefined()
     expect(block.find(`label[for="${input.attributes('id')}"]`).text()).toBe('Tu correo')
-    expect(block.text()).toContain('Una carta al mes')
+    expect(block.text()).toContain('Una carta a la semana')
   })
 })
 
@@ -89,5 +90,18 @@ describe('SiteHeader', () => {
     await burger.trigger('click')
     expect(burger.attributes('aria-expanded')).toBe('true')
     expect(header.find('nav').classes()).toContain('open')
+  })
+})
+
+describe('ThemeToggle', () => {
+  it('switches between dark and light and says what it will do', async () => {
+    const colorMode = useColorMode()
+    colorMode.preference = 'dark'
+    colorMode.value = 'dark'
+    const toggle = await mountSuspended(ThemeToggle)
+    const button = toggle.find('button')
+    expect(button.attributes('aria-label')).toBe('Cambiar a modo claro')
+    await button.trigger('click')
+    expect(colorMode.preference).toBe('light')
   })
 })
