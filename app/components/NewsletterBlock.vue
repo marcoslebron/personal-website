@@ -22,7 +22,7 @@ const { newsletterAction } = useRuntimeConfig().public
       <span class="badge"><span class="dot" aria-hidden="true" />{{ t('letter.soon') }}</span>
       <p>{{ t('letter.soonLead') }}</p>
       <div class="links">
-        <a class="btn" href="https://linkedin.com/in/marcos-lebron" rel="me noopener" target="_blank">{{ t('letter.soonLinkedin') }}</a>
+        <a class="btn" :href="socialLinks.linkedin" rel="noopener" target="_blank">{{ t('letter.soonLinkedin') }}</a>
         <a class="rss" :href="`/${locale}/rss.xml`">{{ t('letter.soonRss') }}</a>
       </div>
     </div>

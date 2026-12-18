@@ -79,8 +79,14 @@ describe('SiteHeader', () => {
   it('links to the localized sections and offers the other language', async () => {
     const header = await mountSuspended(SiteHeader)
     const hrefs = header.findAll('a').map(a => a.attributes('href'))
-    expect(hrefs).toEqual(expect.arrayContaining(['/es/blog', '/es/projects', '/es/about']))
+    expect(hrefs).toEqual(expect.arrayContaining(['/es/blog', '/es/projects', '/es/services', '/es/about']))
     expect(header.text()).toContain('EN')
+  })
+
+  it('shows social icons that go through Linkly', async () => {
+    const header = await mountSuspended(SiteHeader)
+    expect(header.find('a[aria-label="GitHub"]').attributes('href')).toBe('https://linkly.link/2eu1R')
+    expect(header.find('a[aria-label="LinkedIn"]').attributes('href')).toBe('https://linkly.link/2eu1V')
   })
 
   it('toggles the mobile menu', async () => {

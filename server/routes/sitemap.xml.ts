@@ -5,7 +5,7 @@ export default defineEventHandler(async (event) => {
   const urls: { loc: string, lastmod?: string }[] = []
 
   for (const locale of ['es', 'en'] as const) {
-    for (const path of ['', '/blog', '/projects', '/about']) {
+    for (const path of ['', '/blog', '/projects', '/services', '/about']) {
       urls.push({ loc: `${siteUrl}/${locale}${path}` })
     }
     const posts = await queryCollection(event, locale === 'en' ? 'blog_en' : 'blog_es').where('draft', '=', false).all()

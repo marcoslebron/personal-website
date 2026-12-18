@@ -8,6 +8,7 @@
   "nav": {
     "blog": "Blog",
     "projects": "Proyectos",
+    "services": "Servicios",
     "about": "Sobre mí",
     "subscribe": "Suscríbete",
     "menu": "Menú",
@@ -35,7 +36,7 @@
     "ctaLetter": "Recibir la carta semanal",
     "nowTitle": "Ahora mismo",
     "nowBuilding": "Construyendo",
-    "nowBuildingText": "CartCloser, recuperación de carritos de Shopify por WhatsApp",
+    "nowBuildingText": "Eco, un motor de contenido con IA",
     "nowWriting": "Escribiendo",
     "nowWritingText": "Multi-tenancy en salud: aislar datos sin frenar el producto",
     "nowStudying": "Estudiando",
@@ -80,6 +81,51 @@
     "lead": "Productos y plataformas que he construido o ayudado a construir.",
     "stack": "Stack",
     "back": "Volver a proyectos"
+  },
+  "services": {
+    "eyebrow": "Servicios · CreativeXdev",
+    "title": "IA y software que funcionan en producción.",
+    "lead": "Con CreativeXdev, mi estudio de IA y software, ayudo a empresas a pasar del prototipo a sistemas que se usan todos los días.",
+    "pageTitle": "Servicios",
+    "pageLead": "Con CreativeXdev, mi estudio de IA y software, ayudo a empresas a llevar la IA y la automatización del prototipo a producción. Trabajo directo conmigo, sin capas intermedias.",
+    "items": [
+      {
+        "title": "IA aplicada",
+        "text": "Agentes, asistentes y flujos con modelos de lenguaje que resuelven un problema real del negocio, con evaluaciones y costos bajo control."
+      },
+      {
+        "title": "Automatización de procesos",
+        "text": "Integraciones a medida, n8n y flujos asistidos por IA que eliminan el trabajo manual repetitivo y ahorran horas cada semana."
+      },
+      {
+        "title": "Software a medida",
+        "text": "Aplicaciones web, APIs y plataformas SaaS multi-tenant, con una arquitectura pensada para crecer."
+      },
+      {
+        "title": "Consultoría técnica",
+        "text": "Arquitectura, nube en AWS, rendimiento y revisión de código para llevar tu producto de la idea a escala."
+      }
+    ],
+    "processTitle": "Cómo trabajamos",
+    "process": [
+      {
+        "title": "Diagnóstico",
+        "text": "Una llamada para entender el problema y decidir si la IA es la herramienta correcta."
+      },
+      {
+        "title": "Prototipo",
+        "text": "Una primera versión funcionando con tus datos, para validar antes de invertir más."
+      },
+      {
+        "title": "Producción",
+        "text": "La llevamos a producción con pruebas, métricas y un plan para mantenerla."
+      }
+    ],
+    "proof": "Algunos proyectos que he construido",
+    "cta": "Hablemos de tu proyecto",
+    "ctaNote": "Cuéntame qué quieres construir y te respondo por correo.",
+    "mailSubject": "Proyecto con CreativeXdev",
+    "more": "Ver servicios"
   },
   "letter": {
     "eyebrow": "La carta semanal",

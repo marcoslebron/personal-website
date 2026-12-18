@@ -100,6 +100,10 @@ useSeoMeta({
       </dl>
     </section>
 
+    <div id="services" v-reveal class="container section">
+      <ServicesBlock />
+    </div>
+
     <div v-reveal class="container section">
       <NewsletterBlock />
     </div>

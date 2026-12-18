@@ -68,3 +68,11 @@ test('the agent demo runs a task to the end', async ({ page, goto }) => {
   await expect(page.locator('.log .answer')).toContainText('VUELVE10')
   await expect(page.getByRole('button', { name: 'Ejecutar' })).toBeEnabled()
 })
+
+test('the services page offers CreativeXdev services and a way to get in touch', async ({ page, goto }) => {
+  await goto('/es/services', { waitUntil: 'hydration' })
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('IA y software que funcionan en producción.')
+  await expect(page.getByRole('heading', { level: 2, name: 'IA aplicada' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Hablemos de tu proyecto' }).first()).toHaveAttribute('href', /^mailto:.*subject=/)
+  await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveAttribute('href', '/favicon.svg')
+})

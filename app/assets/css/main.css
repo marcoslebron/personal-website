@@ -139,8 +139,25 @@ a.tag:hover { color: #fff; background: var(--wine); }
   border-radius: var(--radius);
   transition: transform .3s var(--ease-out), border-color .3s;
 }
-a.card { color: var(--text); text-decoration: none; display: block; }
+a.card { color: var(--text); text-decoration: none; display: block; position: relative; }
 a.card:hover { transform: translateY(-4px); border-color: var(--wine); color: var(--text); }
+
+/* Linked cards: a light runs around the border on hover */
+@property --border-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+a.card::before {
+  content: '';
+  position: absolute; inset: -1px; padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--border-angle), transparent 0 40%, var(--wine) 60%, var(--accent) 84%, #fff 92%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity .3s;
+  pointer-events: none;
+}
+a.card:hover::before, a.card:focus-visible::before { opacity: 1; animation: border-spin 2.6s linear infinite; }
+@keyframes border-spin { to { --border-angle: 360deg; } }
 
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;

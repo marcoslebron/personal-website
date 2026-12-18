@@ -9,6 +9,7 @@ watch(() => route.fullPath, () => { open.value = false })
 const links = computed(() => [
   { to: localePath('/blog'), label: t('nav.blog') },
   { to: localePath('/projects'), label: t('nav.projects') },
+  { to: localePath('/services'), label: t('nav.services') },
   { to: localePath('/about'), label: t('nav.about') },
 ])
 const other = computed(() => (locale.value === 'es' ? 'en' : 'es'))
@@ -26,6 +27,7 @@ const other = computed(() => (locale.value === 'es' ? 'en' : 'es'))
         <NuxtLink v-for="link in links" :key="link.to" :to="link.to" class="link-grow nav-link">
           {{ link.label }}
         </NuxtLink>
+        <SocialIcons />
         <ThemeToggle />
         <span class="lang">
           <span class="lang-current" aria-current="true">{{ locale.toUpperCase() }}</span>
@@ -65,7 +67,7 @@ const other = computed(() => (locale.value === 'es' ? 'en' : 'es'))
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; }
 .brand { font-family: var(--font-display); font-size: 26px; color: var(--text); text-decoration: none; }
 .brand .dot { color: var(--accent); }
-.nav { display: flex; align-items: center; gap: 28px; font-size: 15px; }
+.nav { display: flex; align-items: center; gap: 24px; font-size: 15px; }
 .nav-link { color: var(--text-muted); }
 .nav-link:hover, .nav-link.router-link-active { color: var(--text); }
 .lang { font-family: var(--font-mono); font-size: 12px; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; color: var(--text-faint); display: inline-flex; gap: 6px; }
@@ -78,7 +80,7 @@ const other = computed(() => (locale.value === 'es' ? 'en' : 'es'))
 .burger[aria-expanded='true'] span:first-child { transform: translateY(3.75px) rotate(45deg); }
 .burger[aria-expanded='true'] span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .burger { display: inline-flex; }
   .nav {
     position: absolute; left: 0; right: 0; top: 100%;

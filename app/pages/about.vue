@@ -20,9 +20,9 @@ useSeoMeta({
         <span class="eyebrow">{{ t('site.role') }}</span>
         <h1>{{ page?.title }}</h1>
         <div class="links">
-          <a href="https://github.com/marcoslebron" rel="me noopener" target="_blank" class="link-grow">GitHub</a>
-          <a href="https://linkedin.com/in/marcos-lebron" rel="me noopener" target="_blank" class="link-grow">LinkedIn</a>
-          <a href="mailto:lebron.marcos@gmail.com" class="link-grow">Email</a>
+          <a :href="socialLinks.github" rel="noopener" target="_blank" class="link-grow">GitHub</a>
+          <a :href="socialLinks.linkedin" rel="noopener" target="_blank" class="link-grow">LinkedIn</a>
+          <a :href="socialLinks.email" class="link-grow">Email</a>
           <NuxtLink :to="localePath('/blog')" class="link-grow">{{ t('nav.blog') }}</NuxtLink>
         </div>
       </header>

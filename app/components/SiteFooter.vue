@@ -8,10 +8,10 @@ const year = new Date().getFullYear()
     <div class="container inner">
       <p class="motto">{{ t('site.motto') }}</p>
       <nav class="links" aria-label="Social">
-        <a class="link-grow" href="https://github.com/marcoslebron" rel="me noopener" target="_blank">GitHub</a>
-        <a class="link-grow" href="https://linkedin.com/in/marcos-lebron" rel="me noopener" target="_blank">LinkedIn</a>
+        <a class="link-grow" :href="socialLinks.github" rel="noopener" target="_blank">GitHub</a>
+        <a class="link-grow" :href="socialLinks.linkedin" rel="noopener" target="_blank">LinkedIn</a>
         <a class="link-grow" :href="`/${locale}/rss.xml`">RSS</a>
-        <a class="link-grow" href="mailto:lebron.marcos@gmail.com">Email</a>
+        <a class="link-grow" :href="socialLinks.email">Email</a>
       </nav>
     </div>
     <div class="container legal">© {{ year }} Marcos Lebrón. {{ t('footer.rights') }}</div>

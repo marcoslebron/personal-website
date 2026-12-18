@@ -8,6 +8,7 @@
   "nav": {
     "blog": "Blog",
     "projects": "Projects",
+    "services": "Services",
     "about": "About",
     "subscribe": "Subscribe",
     "menu": "Menu",
@@ -35,7 +36,7 @@
     "ctaLetter": "Get the weekly letter",
     "nowTitle": "Right now",
     "nowBuilding": "Building",
-    "nowBuildingText": "CartCloser, Shopify cart recovery over WhatsApp",
+    "nowBuildingText": "Eco, an AI content engine",
     "nowWriting": "Writing",
     "nowWritingText": "Multi-tenancy in healthcare: isolating data without slowing the product",
     "nowStudying": "Studying",
@@ -80,6 +81,51 @@
     "lead": "Products and platforms I've built or helped build.",
     "stack": "Stack",
     "back": "Back to projects"
+  },
+  "services": {
+    "eyebrow": "Services · CreativeXdev",
+    "title": "AI and software that work in production.",
+    "lead": "Through CreativeXdev, my AI and software studio, I help companies go from prototype to systems people use every day.",
+    "pageTitle": "Services",
+    "pageLead": "Through CreativeXdev, my AI and software studio, I help companies take AI and automation from prototype to production. You work with me directly, with no layers in between.",
+    "items": [
+      {
+        "title": "Applied AI",
+        "text": "Agents, assistants and LLM workflows that solve a real business problem, with evaluations and costs under control."
+      },
+      {
+        "title": "Process automation",
+        "text": "Custom integrations, n8n and AI-assisted workflows that remove repetitive manual work and save hours every week."
+      },
+      {
+        "title": "Custom software",
+        "text": "Web apps, APIs and multi-tenant SaaS platforms, with an architecture built to grow."
+      },
+      {
+        "title": "Technical consulting",
+        "text": "Architecture, AWS cloud, performance and code review to take your product from idea to scale."
+      }
+    ],
+    "processTitle": "How we work",
+    "process": [
+      {
+        "title": "Discovery",
+        "text": "A call to understand the problem and decide whether AI is the right tool."
+      },
+      {
+        "title": "Prototype",
+        "text": "A first working version with your data, to validate before investing more."
+      },
+      {
+        "title": "Production",
+        "text": "We ship it to production with tests, metrics and a plan to maintain it."
+      }
+    ],
+    "proof": "Some projects I have built",
+    "cta": "Let's talk about your project",
+    "ctaNote": "Tell me what you want to build and I'll reply by email.",
+    "mailSubject": "Project with CreativeXdev",
+    "more": "See services"
   },
   "letter": {
     "eyebrow": "The weekly letter",
