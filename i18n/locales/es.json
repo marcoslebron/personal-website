@@ -1,0 +1,82 @@
+{
+  "site": {
+    "name": "Marcos Lebrón",
+    "role": "Ingeniero de Software Full-Stack · Ingeniería de IA",
+    "description": "Blog y proyectos de Marcos Lebrón, ingeniero de software full-stack e ingeniero de IA. Arquitectura, IA aplicada y software para producción.",
+    "motto": "Hecho para producción, no para demos."
+  },
+  "nav": {
+    "blog": "Blog",
+    "projects": "Proyectos",
+    "about": "Sobre mí",
+    "subscribe": "Suscríbete",
+    "menu": "Menú",
+    "close": "Cerrar menú",
+    "switchLanguage": "Read in English",
+    "skip": "Saltar al contenido"
+  },
+  "home": {
+    "title": "Software que escala. IA que sirve. Lo que aprendo, en abierto.",
+    "headline": ["Software", "que", "escala.", "IA", "que", "sirve.", "Lo que aprendo,", "en abierto."],
+    "lead": "Llevo más de 9 años creando plataformas SaaS, sistemas de salud multi-tenant y microfrontends para equipos como el de Nordstrom. Aquí escribo sobre arquitectura, IA aplicada y el oficio de llevar software a producción.",
+    "ctaBlog": "Leer el blog",
+    "ctaLetter": "Recibir la carta mensual",
+    "nowTitle": "Ahora mismo",
+    "nowBuilding": "Construyendo",
+    "nowBuildingText": "CartCloser, recuperación de carritos de Shopify por WhatsApp",
+    "nowWriting": "Escribiendo",
+    "nowWritingText": "Multi-tenancy en salud: aislar datos sin frenar el producto",
+    "nowStudying": "Estudiando",
+    "nowStudyingText": "MBA en IA y Big Data",
+    "latest": "Lo último del blog",
+    "allPosts": "Ver todos los artículos",
+    "featured": "Destacado",
+    "projects": "Proyectos",
+    "allProjects": "Ver todos los proyectos",
+    "stats": [
+      { "value": "9+", "label": "años construyendo software en remoto" },
+      { "value": "100k+", "label": "entidades en una plataforma Nuxt que lideré" },
+      { "value": "30%+", "label": "mejor carga y SEO con render en servidor" },
+      { "value": "−40%", "label": "errores de UI tras migrar a React" }
+    ]
+  },
+  "blog": {
+    "title": "Blog",
+    "lead": "Notas sobre arquitectura, IA aplicada y el oficio de llevar software a producción.",
+    "minRead": "{n} min de lectura",
+    "tagged": "Artículos sobre #{tag}",
+    "allTags": "Todos los temas",
+    "related": "Sigue leyendo",
+    "back": "Volver al blog",
+    "empty": "Todavía no hay artículos aquí.",
+    "rss": "Suscribirse por RSS"
+  },
+  "projects": {
+    "title": "Proyectos",
+    "lead": "Productos y plataformas que he construido o ayudado a construir.",
+    "stack": "Stack",
+    "back": "Volver a proyectos"
+  },
+  "letter": {
+    "eyebrow": "La carta mensual",
+    "title": "Una carta al mes. Sin humo y sin spam.",
+    "lead": "Lo que aprendo construyendo con IA y en producción, directo a tu correo.",
+    "email": "Tu correo",
+    "placeholder": "tu{'@'}correo.com",
+    "submit": "Suscribirme"
+  },
+  "share": {
+    "title": "¿Te sirvió? Compártelo.",
+    "linkedin": "Compartir en LinkedIn",
+    "x": "Compartir en X",
+    "copy": "Copiar enlace",
+    "copied": "Enlace copiado"
+  },
+  "footer": {
+    "rights": "Todos los derechos reservados."
+  },
+  "notFound": {
+    "title": "Esta página no existe",
+    "back": "Volver al inicio"
+  }
+}
