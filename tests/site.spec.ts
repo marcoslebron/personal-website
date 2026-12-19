@@ -80,8 +80,15 @@ test('the services page offers CreativeXdev services and a way to get in touch',
 test('the avatar shows on the home and about pages', async ({ page, goto }) => {
   for (const path of ['/es', '/es/about']) {
     await goto(path, { waitUntil: 'hydration' })
-    const avatar = page.getByRole('img', { name: /Avatar 3D de Marcos Lebrón/ })
+    const avatar = page.getByRole('img', { name: /sudadera roja, usando una tablet/ })
     await expect(avatar).toBeVisible()
     expect(await avatar.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0)
   }
+})
+
+test('the newsletter box shows the reading avatar', async ({ page, goto }) => {
+  await goto('/es/blog', { waitUntil: 'hydration' })
+  const avatar = page.getByRole('img', { name: /silla gamer/ })
+  await avatar.scrollIntoViewIfNeeded()
+  await expect(avatar).toBeVisible()
 })
