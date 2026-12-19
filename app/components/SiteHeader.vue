@@ -20,7 +20,8 @@ const other = computed(() => (locale.value === 'es' ? 'en' : 'es'))
     <a href="#main" class="skip">{{ t('nav.skip') }}</a>
     <div class="container bar">
       <NuxtLink :to="localePath('/')" class="brand">
-        Marcos Lebrón<span class="dot">.</span>
+        <img src="/favicon.svg" alt="" width="34" height="34" class="brand-mark">
+        <span>Marcos Lebrón<span class="dot">.</span></span>
       </NuxtLink>
 
       <nav class="nav" :class="{ open }" :aria-label="t('nav.menu')">
@@ -65,7 +66,10 @@ const other = computed(() => (locale.value === 'es' ? 'en' : 'es'))
 .skip { position: absolute; left: -999px; top: 8px; background: var(--accent); color: var(--on-accent); padding: 8px 14px; border-radius: 8px; }
 .skip:focus { left: 16px; }
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; }
-.brand { font-family: var(--font-display); font-size: 26px; color: var(--text); text-decoration: none; }
+.brand { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-display); font-size: 26px; color: var(--text); text-decoration: none; }
+.brand-mark { display: block; width: 34px; height: 34px; border-radius: 8px; transition: transform .4s var(--ease-out); }
+.brand:hover .brand-mark { transform: rotate(-6deg) scale(1.04); }
+@media (prefers-reduced-motion: reduce) { .brand:hover .brand-mark { transform: none; } }
 .brand .dot { color: var(--accent); }
 .nav { display: flex; align-items: center; gap: 24px; font-size: 15px; }
 .nav-link { color: var(--text-muted); }
