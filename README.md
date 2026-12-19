@@ -30,7 +30,7 @@ Each post gets its share image (`/og/<lang>/blog/<slug>.png`), RSS entry (`/<lan
 
 ## 📬 Newsletter
 
-Until a newsletter provider is chosen (Substack or Beehiiv), the weekly letter box shows "Coming soon" with links to LinkedIn and RSS. To turn on the sign-up form, set `NUXT_PUBLIC_NEWSLETTER_ACTION` to the provider's form URL.
+Until a newsletter provider is chosen (Substack or Beehiiv), the weekly newsletter box shows "Coming soon" with links to LinkedIn and RSS. To turn on the sign-up form, set `NUXT_PUBLIC_NEWSLETTER_ACTION` to the provider's form URL.
 
 ## 💻 Local Development
 
