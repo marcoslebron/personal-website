@@ -30,9 +30,9 @@ function card(title: string, eyebrow: string, footer: string): Node {
     h('div', { display: 'flex', fontFamily: 'Instrument Serif', fontSize: size, lineHeight: 1.04, color: '#FFFFFF', letterSpacing: -1 }, title),
     h('div', { display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }, [
       h('div', { display: 'flex', fontSize: 28, color: COLORS.ink }, footer),
-      h('div', { display: 'flex', fontFamily: 'Instrument Serif', fontSize: 72, lineHeight: 1, color: '#FFFFFF' }, [
+      h('div', { display: 'flex', fontFamily: 'Instrument Serif', fontStyle: 'italic', fontSize: 84, lineHeight: 1, color: '#FFFFFF' }, [
         h('span', {}, 'M'),
-        h('span', { color: COLORS.bg }, '.'),
+        h('span', { color: COLORS.accent }, '.'),
       ]),
     ]),
   ])
@@ -49,6 +49,7 @@ export default defineNuxtModule({
     async function generate() {
       const fonts = [
         { name: 'Instrument Serif', data: await font('@fontsource/instrument-serif', 'instrument-serif-latin-400-normal.woff'), weight: 400 as const, style: 'normal' as const },
+        { name: 'Instrument Serif', data: await font('@fontsource/instrument-serif', 'instrument-serif-latin-400-italic.woff'), weight: 400 as const, style: 'italic' as const },
         { name: 'Inter Tight', data: await font('@fontsource/inter-tight', 'inter-tight-latin-400-normal.woff'), weight: 400 as const, style: 'normal' as const },
         { name: 'JetBrains Mono', data: await font('@fontsource/jetbrains-mono', 'jetbrains-mono-latin-400-normal.woff'), weight: 400 as const, style: 'normal' as const },
       ]
