@@ -51,12 +51,15 @@ useSeoMeta({
           <a href="#letter" class="btn btn-ghost">{{ t('home.ctaLetter') }}</a>
         </div>
       </div>
-      <aside class="card now" :aria-label="t('home.nowTitle')">
-        <span class="eyebrow">{{ t('home.nowTitle') }}</span>
-        <div><span class="now-label">{{ t('home.nowBuilding') }}</span><p>{{ t('home.nowBuildingText') }}</p></div>
-        <div><span class="now-label">{{ t('home.nowWriting') }}</span><p>{{ t('home.nowWritingText') }}</p></div>
-        <div><span class="now-label">{{ t('home.nowStudying') }}</span><p>{{ t('home.nowStudyingText') }}</p></div>
-      </aside>
+      <div class="hero-side">
+        <AvatarFigure :height="460" eager class="hero-avatar" />
+        <aside class="card now" :aria-label="t('home.nowTitle')">
+          <span class="eyebrow">{{ t('home.nowTitle') }}</span>
+          <div><span class="now-label">{{ t('home.nowBuilding') }}</span><p>{{ t('home.nowBuildingText') }}</p></div>
+          <div><span class="now-label">{{ t('home.nowWriting') }}</span><p>{{ t('home.nowWritingText') }}</p></div>
+          <div><span class="now-label">{{ t('home.nowStudying') }}</span><p>{{ t('home.nowStudyingText') }}</p></div>
+        </aside>
+      </div>
     </section>
 
     <div class="marquee" aria-hidden="true">
@@ -122,7 +125,9 @@ useSeoMeta({
 .word.soft { color: var(--text-muted); }
 .lead { margin: 0; max-width: 640px; font-size: 19px; color: var(--text-soft); animation: rise .7s var(--ease-out) .55s both; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; animation: rise .7s var(--ease-out) .65s both; }
-.now { flex: 1 1 300px; min-width: 0; padding: 26px; display: flex; flex-direction: column; gap: 16px; animation: rise .7s var(--ease-out) .75s both; }
+.hero-side { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; align-items: stretch; }
+.hero-avatar { animation: rise .8s var(--ease-out) .3s both; }
+.now { position: relative; z-index: 1; margin-top: -150px; min-width: 0; padding: 26px; display: flex; flex-direction: column; gap: 16px; animation: rise .7s var(--ease-out) .75s both; }
 .now p { margin: 4px 0 0; font-size: 16px; line-height: 1.45; }
 .now-label { font-size: 13px; color: var(--accent); }
 

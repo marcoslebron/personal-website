@@ -3,7 +3,8 @@
     "name": "Marcos Lebrón",
     "role": "Ingeniero de Software Full-Stack · Ingeniería de IA",
     "description": "Blog y proyectos de Marcos Lebrón, ingeniero de software full-stack e ingeniero de IA. Arquitectura, IA aplicada y software para producción.",
-    "motto": "Hecho para producción, no para demos."
+    "motto": "Hecho para producción, no para demos.",
+    "avatarAlt": "Avatar 3D de Marcos Lebrón con sudadera roja, usando una tablet de la que salen bloques de código"
   },
   "nav": {
     "blog": "Blog",

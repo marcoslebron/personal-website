@@ -3,7 +3,8 @@
     "name": "Marcos Lebrón",
     "role": "Full-Stack Software Engineer · AI Engineering",
     "description": "Blog and projects by Marcos Lebrón, full-stack software engineer and AI engineer. Architecture, applied AI and software built for production.",
-    "motto": "Built for production, not demos."
+    "motto": "Built for production, not demos.",
+    "avatarAlt": "3D avatar of Marcos Lebrón in a red hoodie, using a tablet with code blocks floating out of it"
   },
   "nav": {
     "blog": "Blog",

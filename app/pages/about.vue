@@ -25,6 +25,7 @@ useSeoMeta({
           <a :href="socialLinks.email" class="link-grow">Email</a>
           <NuxtLink :to="localePath('/blog')" class="link-grow">{{ t('nav.blog') }}</NuxtLink>
         </div>
+        <AvatarFigure :height="420" class="about-avatar" />
       </header>
       <ContentRenderer v-if="page" :value="page" class="prose" />
     </div>
@@ -37,6 +38,7 @@ useSeoMeta({
 .layout { display: flex; flex-wrap: wrap; gap: 48px 72px; }
 .head { flex: 1 1 280px; display: flex; flex-direction: column; gap: 20px; align-self: flex-start; }
 .head h1 { font-size: clamp(52px, 8vw, 96px); animation: rise .7s var(--ease-out) both; }
+.about-avatar { margin-top: 16px; }
 .links { display: flex; flex-wrap: wrap; gap: 20px; font-size: 15px; }
 .prose { flex: 999 1 520px; min-width: 0; max-width: 720px; font-size: 19px; line-height: 1.75; color: var(--text-body); }
 .prose :deep(p:first-child) { font-size: 23px; line-height: 1.5; color: var(--text); }

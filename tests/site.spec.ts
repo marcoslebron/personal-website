@@ -76,3 +76,12 @@ test('the services page offers CreativeXdev services and a way to get in touch',
   await expect(page.getByRole('link', { name: 'Hablemos de tu proyecto' }).first()).toHaveAttribute('href', /^mailto:.*subject=/)
   await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveAttribute('href', '/favicon.svg')
 })
+
+test('the avatar shows on the home and about pages', async ({ page, goto }) => {
+  for (const path of ['/es', '/es/about']) {
+    await goto(path, { waitUntil: 'hydration' })
+    const avatar = page.getByRole('img', { name: /Avatar 3D de Marcos Lebrón/ })
+    await expect(avatar).toBeVisible()
+    expect(await avatar.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0)
+  }
+})
