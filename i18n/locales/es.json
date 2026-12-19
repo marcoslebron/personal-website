@@ -1,0 +1,195 @@
+{
+  "site": {
+    "name": "Marcos Lebrón",
+    "role": "Ingeniero de Software Full-Stack · Ingeniería de IA",
+    "description": "Blog y proyectos de Marcos Lebrón, ingeniero de software full-stack e ingeniero de IA. Arquitectura, IA aplicada y software para producción.",
+    "motto": "Hecho para producción, no para demos.",
+    "avatarAlt": "Avatar 3D de Marcos Lebrón con sudadera roja, usando una tablet de la que salen bloques de código"
+  },
+  "nav": {
+    "blog": "Blog",
+    "projects": "Proyectos",
+    "services": "Servicios",
+    "about": "Sobre mí",
+    "subscribe": "Suscríbete",
+    "menu": "Menú",
+    "close": "Cerrar menú",
+    "switchLanguage": "Read in English",
+    "skip": "Saltar al contenido",
+    "themeLight": "Cambiar a modo claro",
+    "themeDark": "Cambiar a modo oscuro",
+    "theme": "Cambiar tema"
+  },
+  "home": {
+    "title": "Software que escala. IA que sirve. Lo que aprendo, en abierto.",
+    "headline": [
+      "Software",
+      "que",
+      "escala.",
+      "IA",
+      "que",
+      "sirve.",
+      "Lo que aprendo,",
+      "en abierto."
+    ],
+    "lead": "Llevo más de 9 años creando plataformas SaaS, sistemas de salud multi-tenant y microfrontends para un gran retailer de moda de Estados Unidos. Aquí escribo sobre arquitectura, IA aplicada y el oficio de llevar software a producción.",
+    "ctaBlog": "Leer el blog",
+    "ctaLetter": "Recibir el newsletter semanal",
+    "nowTitle": "Ahora mismo",
+    "nowBuilding": "Construyendo",
+    "nowBuildingText": "Eco, un motor de contenido con IA",
+    "nowWriting": "Escribiendo",
+    "nowWritingText": "Multi-tenancy en salud: aislar datos sin frenar el producto",
+    "nowStudying": "Estudiando",
+    "nowStudyingText": "MBA en IA y Big Data",
+    "latest": "Lo último del blog",
+    "allPosts": "Ver todos los artículos",
+    "featured": "Destacado",
+    "projects": "Proyectos",
+    "allProjects": "Ver todos los proyectos",
+    "stats": [
+      {
+        "value": "9+",
+        "label": "años construyendo software en remoto"
+      },
+      {
+        "value": "100k+",
+        "label": "entidades en una plataforma Nuxt que lideré"
+      },
+      {
+        "value": "30%+",
+        "label": "mejor carga y SEO con render en servidor"
+      },
+      {
+        "value": "−40%",
+        "label": "errores de UI tras migrar a React"
+      }
+    ]
+  },
+  "blog": {
+    "title": "Blog",
+    "lead": "Notas sobre arquitectura, IA aplicada y el oficio de llevar software a producción.",
+    "minRead": "{n} min de lectura",
+    "tagged": "Artículos sobre #{tag}",
+    "allTags": "Todos los temas",
+    "related": "Sigue leyendo",
+    "back": "Volver al blog",
+    "empty": "Todavía no hay artículos aquí.",
+    "rss": "Suscribirse por RSS"
+  },
+  "projects": {
+    "title": "Proyectos",
+    "lead": "Productos y plataformas que he construido o ayudado a construir.",
+    "stack": "Stack",
+    "back": "Volver a proyectos"
+  },
+  "services": {
+    "eyebrow": "Servicios · CreativeXdev",
+    "title": "IA y software que funcionan en producción.",
+    "lead": "Con CreativeXdev, mi estudio de IA y software, ayudo a empresas a pasar del prototipo a sistemas que se usan todos los días.",
+    "pageTitle": "Servicios",
+    "pageLead": "Con CreativeXdev, mi estudio de IA y software, ayudo a empresas a llevar la IA y la automatización del prototipo a producción. Trabajo directo conmigo, sin capas intermedias.",
+    "items": [
+      {
+        "title": "IA aplicada",
+        "text": "Agentes, asistentes y flujos con modelos de lenguaje que resuelven un problema real del negocio, con evaluaciones y costos bajo control."
+      },
+      {
+        "title": "Automatización de procesos",
+        "text": "Integraciones a medida, n8n y flujos asistidos por IA que eliminan el trabajo manual repetitivo y ahorran horas cada semana."
+      },
+      {
+        "title": "Software a medida",
+        "text": "Aplicaciones web, APIs y plataformas SaaS multi-tenant, con una arquitectura pensada para crecer."
+      },
+      {
+        "title": "Consultoría técnica",
+        "text": "Arquitectura, nube en AWS, rendimiento y revisión de código para llevar tu producto de la idea a escala."
+      }
+    ],
+    "processTitle": "Cómo trabajamos",
+    "process": [
+      {
+        "title": "Diagnóstico",
+        "text": "Una llamada para entender el problema y decidir si la IA es la herramienta correcta."
+      },
+      {
+        "title": "Prototipo",
+        "text": "Una primera versión funcionando con tus datos, para validar antes de invertir más."
+      },
+      {
+        "title": "Producción",
+        "text": "La llevamos a producción con pruebas, métricas y un plan para mantenerla."
+      }
+    ],
+    "proof": "Algunos proyectos que he construido",
+    "cta": "Hablemos de tu proyecto",
+    "ctaNote": "Cuéntame qué quieres construir y te respondo por correo.",
+    "mailSubject": "Proyecto con CreativeXdev",
+    "more": "Ver servicios"
+  },
+  "letter": {
+    "eyebrow": "Newsletter semanal",
+    "title": "Un boletín a la semana. Sin humo y sin spam.",
+    "lead": "Lo que aprendo construyendo con IA y en producción, directo a tu correo.",
+    "email": "Tu correo",
+    "placeholder": "tu{'@'}correo.com",
+    "submit": "Suscribirme",
+    "soon": "Próximamente",
+    "soonLead": "Estoy preparando el primer boletín. Mientras tanto, sígueme en LinkedIn o lee lo nuevo por RSS.",
+    "soonLinkedin": "Seguir en LinkedIn",
+    "soonRss": "Suscribirme por RSS",
+    "avatarAlt": "Avatar 3D de Marcos Lebrón sentado en una silla gamer, leyendo un periódico holográfico"
+  },
+  "share": {
+    "title": "¿Te sirvió? Compártelo.",
+    "linkedin": "Compartir en LinkedIn",
+    "x": "Compartir en X",
+    "copy": "Copiar enlace",
+    "copied": "Enlace copiado"
+  },
+  "footer": {
+    "rights": "Todos los derechos reservados."
+  },
+  "notFound": {
+    "title": "Esta página no existe",
+    "back": "Volver al inicio"
+  },
+  "agent": {
+    "eyebrow": "Juega con un agente",
+    "title": "Dale una tarea a mi agente de IA",
+    "lead": "Escribe lo que quieras o elige un ejemplo, y mira cómo piensa, usa herramientas y entrega el resultado paso a paso.",
+    "inputLabel": "Tarea para el agente",
+    "placeholder": "Ej.: recupera un carrito abandonado",
+    "run": "Ejecutar",
+    "stop": "Detener",
+    "try": "Prueba:",
+    "tools": "Herramientas del agente",
+    "steps": "Pasos",
+    "calls": "Llamadas",
+    "time": "Tiempo",
+    "empty": "El agente está esperando una tarea.",
+    "note": "Es una simulación con guiones: no llama a ninguna IA real, así que no cuesta nada y siempre funciona.",
+    "status": {
+      "idle": "Esperando una tarea…",
+      "thinking": "Pensando…",
+      "tool": "Usando una herramienta…",
+      "answering": "Escribiendo la respuesta…",
+      "done": "Listo ✓"
+    },
+    "kind": {
+      "task": "Tarea",
+      "think": "Piensa",
+      "tool": "Herramienta",
+      "answer": "Resultado"
+    },
+    "tool": {
+      "search": "Búsqueda",
+      "data": "Datos",
+      "code": "Código",
+      "tests": "Tests",
+      "message": "Mensajes",
+      "diagram": "Diagramas"
+    }
+  }
+}

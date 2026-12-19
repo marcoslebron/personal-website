@@ -1,56 +1,39 @@
+<script setup lang="ts">
+const { t } = useI18n()
+const colorMode = useColorMode()
+
+// On the server the visitor's theme isn't known yet, so the label settles after hydration.
+const mounted = ref(false)
+onMounted(() => { mounted.value = true })
+const isDark = computed(() => colorMode.value !== 'light')
+const label = computed(() => (!mounted.value ? t('nav.theme') : isDark.value ? t('nav.themeLight') : t('nav.themeDark')))
+
+function toggle() {
+  colorMode.preference = isDark.value ? 'light' : 'dark'
+}
+</script>
+
 <template>
-  <button 
-    type="button"
-    class="theme-toggle" 
-    @click="toggleTheme" 
-    aria-label="Toggle theme"
-  >
+  <button type="button" class="theme-toggle" :aria-label="label" :title="label" @click="toggle">
     <ClientOnly>
-      <svg v-if="colorMode.value === 'dark'" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="5"/>
-        <line x1="12" y1="1" x2="12" y2="3"/>
-        <line x1="12" y1="21" x2="12" y2="23"/>
-        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-        <line x1="1" y1="12" x2="3" y2="12"/>
-        <line x1="21" y1="12" x2="23" y2="12"/>
-        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-      </svg>
-      <svg v-else xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-      </svg>
+      <svg v-if="isDark" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></svg>
+      <svg v-else aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
       <template #fallback>
-        <div style="width: 20px; height: 20px;"></div>
+        <span class="placeholder" aria-hidden="true" />
       </template>
     </ClientOnly>
   </button>
 </template>
 
-<script setup lang="ts">
-const colorMode = useColorMode()
-
-const toggleTheme = () => {
-  colorMode.preference = colorMode.value === 'dark' ? 'light' : 'dark'
-}
-</script>
-
 <style scoped>
 .theme-toggle {
-  background: transparent;
-  border: none;
-  color: var(--text-secondary);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  transition: color 0.3s ease, transform 0.3s ease;
+  width: 40px; height: 40px; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--line); border-radius: 50%; background: none;
+  color: var(--text-muted); cursor: pointer;
+  transition: color .2s, border-color .2s, transform .3s var(--ease-out);
 }
-
-.theme-toggle:hover {
-  color: var(--accent-primary);
-  transform: translateY(-2px);
-  filter: drop-shadow(0 4px 8px var(--glow-soft));
-}
+.theme-toggle:hover { color: var(--text); border-color: var(--wine); transform: rotate(15deg); }
+.placeholder { width: 18px; height: 18px; }
+@media (max-width: 760px) { .theme-toggle { width: 44px; height: 44px; } }
 </style>

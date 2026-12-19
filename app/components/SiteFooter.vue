@@ -1,77 +1,29 @@
+<script setup lang="ts">
+const { t, locale } = useI18n()
+const year = new Date().getFullYear()
+</script>
+
 <template>
   <footer class="site-footer">
-    <div class="footer-container">
-      <div class="footer-left">
-        <div class="footer-name">Marcos Lebron</div>
-        <div class="footer-role">Senior Frontend / Full Stack Engineer</div>
-        <div class="footer-copy">© 2026 Marcos Lebron</div>
-      </div>
-      <div class="footer-right">
-        <a href="https://linkly.link/2eu1R" target="_blank">GitHub</a>
-        <a href="https://linkly.link/2eu1V" target="_blank">LinkedIn</a>
-        <a href="mailto:lebron.marcos@gmail.com">Email</a>
-      </div>
+    <div class="container inner">
+      <p class="motto">{{ t('site.motto') }}</p>
+      <nav class="links" aria-label="Social">
+        <a class="link-grow" :href="socialLinks.github" rel="noopener" target="_blank">GitHub</a>
+        <a class="link-grow" :href="socialLinks.linkedin" rel="noopener" target="_blank">LinkedIn</a>
+        <a class="link-grow" :href="`/${locale}/rss.xml`">RSS</a>
+        <a class="link-grow" :href="socialLinks.email">Email</a>
+      </nav>
     </div>
+    <div class="container legal">© {{ year }} Marcos Lebrón. {{ t('footer.rights') }}</div>
   </footer>
 </template>
 
 <style scoped>
-.site-footer {
-  padding: 4rem 0 3rem;
-  border-top: 1px solid var(--border-line);
-  margin-top: 2rem;
-}
-
-.footer-container {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 2rem;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.footer-name {
-  font-size: 1.1rem;
-  font-weight: 400;
-  color: var(--text-primary);
-  margin-bottom: 0.25rem;
-}
-
-.footer-role {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-  margin-bottom: 2rem;
-}
-
-.footer-copy {
-  font-size: 0.8rem;
-  color: #718096;
-}
-
-.footer-right {
-  display: flex;
-  gap: 1.5rem;
-}
-
-.footer-right a {
-  color: var(--text-secondary);
-  text-decoration: none;
-  font-size: 0.9rem;
-  transition: color 0.2s ease;
-}
-
-.footer-right a:hover {
-  color: var(--accent-primary);
-  text-decoration: underline;
-}
-
-@media (max-width: 768px) {
-  .footer-container {
-    flex-direction: column;
-    gap: 2rem;
-  }
-}
+.site-footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 40px 0 32px; }
+.inner { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; }
+.motto { margin: 0; font-family: var(--font-display); font-style: italic; font-size: 26px; }
+.links { display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px; }
+.links a { color: var(--text-muted); }
+.links a:hover { color: var(--text); }
+.legal { margin-top: 24px; font-size: 13px; color: var(--text-faint); }
 </style>

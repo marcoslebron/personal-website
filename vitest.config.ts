@@ -13,9 +13,11 @@ export default defineConfig({
         },
       },
       await defineVitestProject({
+        // @nuxtjs/color-mode falls back to a stub theme when this flag is set.
+        define: { 'import.meta.test': true },
         test: {
           name: 'nuxt',
-          include: ['test/nuxt/*.{test,spec}.ts'],
+          include: ['test/nuxt/*.{test,spec}.ts', 'app/**/*.nuxt.spec.ts'],
           environment: 'nuxt',
           environmentOptions: {
             nuxt: {

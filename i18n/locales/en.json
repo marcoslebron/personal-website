@@ -1,0 +1,195 @@
+{
+  "site": {
+    "name": "Marcos Lebrón",
+    "role": "Full-Stack Software Engineer · AI Engineering",
+    "description": "Blog and projects by Marcos Lebrón, full-stack software engineer and AI engineer. Architecture, applied AI and software built for production.",
+    "motto": "Built for production, not demos.",
+    "avatarAlt": "3D avatar of Marcos Lebrón in a red hoodie, using a tablet with code blocks floating out of it"
+  },
+  "nav": {
+    "blog": "Blog",
+    "projects": "Projects",
+    "services": "Services",
+    "about": "About",
+    "subscribe": "Subscribe",
+    "menu": "Menu",
+    "close": "Close menu",
+    "switchLanguage": "Leer en español",
+    "skip": "Skip to content",
+    "themeLight": "Switch to light mode",
+    "themeDark": "Switch to dark mode",
+    "theme": "Change theme"
+  },
+  "home": {
+    "title": "Software that scales. AI that's useful. What I learn, in the open.",
+    "headline": [
+      "Software",
+      "that",
+      "scales.",
+      "AI",
+      "that's",
+      "useful.",
+      "What I learn,",
+      "in the open."
+    ],
+    "lead": "For 9+ years I've built SaaS platforms, multi-tenant healthcare systems and microfrontends for a major US fashion retailer. Here I write about architecture, applied AI and the craft of shipping software to production.",
+    "ctaBlog": "Read the blog",
+    "ctaLetter": "Get the weekly newsletter",
+    "nowTitle": "Right now",
+    "nowBuilding": "Building",
+    "nowBuildingText": "Eco, an AI content engine",
+    "nowWriting": "Writing",
+    "nowWritingText": "Multi-tenancy in healthcare: isolating data without slowing the product",
+    "nowStudying": "Studying",
+    "nowStudyingText": "MBA in AI and Big Data",
+    "latest": "Latest from the blog",
+    "allPosts": "See all posts",
+    "featured": "Featured",
+    "projects": "Projects",
+    "allProjects": "See all projects",
+    "stats": [
+      {
+        "value": "9+",
+        "label": "years building software remotely"
+      },
+      {
+        "value": "100k+",
+        "label": "entities on a Nuxt platform I led"
+      },
+      {
+        "value": "30%+",
+        "label": "faster loads and better SEO with SSR"
+      },
+      {
+        "value": "−40%",
+        "label": "UI issues after moving to React"
+      }
+    ]
+  },
+  "blog": {
+    "title": "Blog",
+    "lead": "Notes on architecture, applied AI and the craft of shipping software to production.",
+    "minRead": "{n} min read",
+    "tagged": "Posts about #{tag}",
+    "allTags": "All topics",
+    "related": "Keep reading",
+    "back": "Back to the blog",
+    "empty": "No posts here yet.",
+    "rss": "Subscribe via RSS"
+  },
+  "projects": {
+    "title": "Projects",
+    "lead": "Products and platforms I've built or helped build.",
+    "stack": "Stack",
+    "back": "Back to projects"
+  },
+  "services": {
+    "eyebrow": "Services · CreativeXdev",
+    "title": "AI and software that work in production.",
+    "lead": "Through CreativeXdev, my AI and software studio, I help companies go from prototype to systems people use every day.",
+    "pageTitle": "Services",
+    "pageLead": "Through CreativeXdev, my AI and software studio, I help companies take AI and automation from prototype to production. You work with me directly, with no layers in between.",
+    "items": [
+      {
+        "title": "Applied AI",
+        "text": "Agents, assistants and LLM workflows that solve a real business problem, with evaluations and costs under control."
+      },
+      {
+        "title": "Process automation",
+        "text": "Custom integrations, n8n and AI-assisted workflows that remove repetitive manual work and save hours every week."
+      },
+      {
+        "title": "Custom software",
+        "text": "Web apps, APIs and multi-tenant SaaS platforms, with an architecture built to grow."
+      },
+      {
+        "title": "Technical consulting",
+        "text": "Architecture, AWS cloud, performance and code review to take your product from idea to scale."
+      }
+    ],
+    "processTitle": "How we work",
+    "process": [
+      {
+        "title": "Discovery",
+        "text": "A call to understand the problem and decide whether AI is the right tool."
+      },
+      {
+        "title": "Prototype",
+        "text": "A first working version with your data, to validate before investing more."
+      },
+      {
+        "title": "Production",
+        "text": "We ship it to production with tests, metrics and a plan to maintain it."
+      }
+    ],
+    "proof": "Some projects I have built",
+    "cta": "Let's talk about your project",
+    "ctaNote": "Tell me what you want to build and I'll reply by email.",
+    "mailSubject": "Project with CreativeXdev",
+    "more": "See services"
+  },
+  "letter": {
+    "eyebrow": "Weekly newsletter",
+    "title": "One newsletter a week. No hype, no spam.",
+    "lead": "What I learn building with AI and in production, straight to your inbox.",
+    "email": "Your email",
+    "placeholder": "you{'@'}email.com",
+    "submit": "Subscribe",
+    "soon": "Coming soon",
+    "soonLead": "I’m getting the first issue ready. Meanwhile, follow me on LinkedIn or get new posts by RSS.",
+    "soonLinkedin": "Follow on LinkedIn",
+    "soonRss": "Subscribe by RSS",
+    "avatarAlt": "3D avatar of Marcos Lebrón sitting in a gaming chair, reading a holographic newspaper"
+  },
+  "share": {
+    "title": "Found it useful? Share it.",
+    "linkedin": "Share on LinkedIn",
+    "x": "Share on X",
+    "copy": "Copy link",
+    "copied": "Link copied"
+  },
+  "footer": {
+    "rights": "All rights reserved."
+  },
+  "notFound": {
+    "title": "This page doesn't exist",
+    "back": "Back home"
+  },
+  "agent": {
+    "eyebrow": "Play with an agent",
+    "title": "Give my AI agent a task",
+    "lead": "Type anything or pick an example, and watch it think, use tools and deliver the result step by step.",
+    "inputLabel": "Task for the agent",
+    "placeholder": "E.g. win back an abandoned cart",
+    "run": "Run",
+    "stop": "Stop",
+    "try": "Try:",
+    "tools": "Agent tools",
+    "steps": "Steps",
+    "calls": "Calls",
+    "time": "Time",
+    "empty": "The agent is waiting for a task.",
+    "note": "This is a scripted simulation: it doesn’t call a real AI, so it costs nothing and always works.",
+    "status": {
+      "idle": "Waiting for a task…",
+      "thinking": "Thinking…",
+      "tool": "Using a tool…",
+      "answering": "Writing the answer…",
+      "done": "Done ✓"
+    },
+    "kind": {
+      "task": "Task",
+      "think": "Thinks",
+      "tool": "Tool",
+      "answer": "Result"
+    },
+    "tool": {
+      "search": "Search",
+      "data": "Data",
+      "code": "Code",
+      "tests": "Tests",
+      "message": "Messages",
+      "diagram": "Diagrams"
+    }
+  }
+}
