@@ -66,7 +66,7 @@ describe('ShareBar', () => {
 })
 
 describe('NewsletterBlock', () => {
-  it('says the weekly letter is coming soon until a provider is set', async () => {
+  it('says the weekly newsletter is coming soon until a provider is set', async () => {
     const block = await mountSuspended(NewsletterBlock)
     expect(block.text()).toContain('Un boletín a la semana')
     expect(block.text()).toContain('Próximamente')

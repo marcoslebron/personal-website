@@ -33,7 +33,7 @@
     ],
     "lead": "For 9+ years I've built SaaS platforms, multi-tenant healthcare systems and microfrontends for a major US fashion retailer. Here I write about architecture, applied AI and the craft of shipping software to production.",
     "ctaBlog": "Read the blog",
-    "ctaLetter": "Get the weekly letter",
+    "ctaLetter": "Get the weekly newsletter",
     "nowTitle": "Right now",
     "nowBuilding": "Building",
     "nowBuildingText": "Eco, an AI content engine",
@@ -128,14 +128,14 @@
     "more": "See services"
   },
   "letter": {
-    "eyebrow": "The weekly letter",
-    "title": "One letter a week. No hype, no spam.",
+    "eyebrow": "Weekly newsletter",
+    "title": "One newsletter a week. No hype, no spam.",
     "lead": "What I learn building with AI and in production, straight to your inbox.",
     "email": "Your email",
     "placeholder": "you{'@'}email.com",
     "submit": "Subscribe",
     "soon": "Coming soon",
-    "soonLead": "I’m getting the first letter ready. Meanwhile, follow me on LinkedIn or get new posts by RSS.",
+    "soonLead": "I’m getting the first issue ready. Meanwhile, follow me on LinkedIn or get new posts by RSS.",
     "soonLinkedin": "Follow on LinkedIn",
     "soonRss": "Subscribe by RSS"
   },
