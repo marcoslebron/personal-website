@@ -34,6 +34,7 @@ const { data: all } = await useAsyncData(`post-related-${route.path}`, () =>
 const related = computed(() => pickRelated(post.value!, all.value ?? []))
 const minutes = computed(() => readingMinutes(post.value?.rawbody))
 const url = computed(() => `${siteUrl}${post.value!.path}`)
+const ogImage = computed(() => `${siteUrl}/og/${locale.value}/blog/${slugOf(post.value!.path)}.png`)
 
 useSeoMeta({
   title: () => post.value!.title,
@@ -42,28 +43,42 @@ useSeoMeta({
   ogTitle: () => post.value!.title,
   ogDescription: () => post.value!.description,
   ogUrl: () => url.value,
-  ogImage: () => `${siteUrl}/og/${locale.value}/blog/${slugOf(post.value!.path)}.png`,
+  ogImage: () => ogImage.value,
   ogImageAlt: () => post.value!.title,
-  twitterImage: () => `${siteUrl}/og/${locale.value}/blog/${slugOf(post.value!.path)}.png`,
+  twitterImage: () => ogImage.value,
   articlePublishedTime: () => post.value!.date,
+  articleModifiedTime: () => post.value!.updated ?? post.value!.date,
+  articleAuthor: () => [`${siteUrl}/${locale.value}/about`],
   articleTag: () => post.value!.tags,
 })
 
-useHead({
-  script: [{
-    type: 'application/ld+json',
-    innerHTML: () => JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'BlogPosting',
-      'headline': post.value!.title,
-      'description': post.value!.description,
-      'datePublished': post.value!.date,
-      'inLanguage': locale.value,
-      'url': url.value,
-      'author': { '@type': 'Person', 'name': 'Marcos Lebrón', 'url': siteUrl },
-    }),
-  }],
-})
+useJsonLd('page', () => [
+  {
+    '@type': 'BlogPosting',
+    '@id': `${url.value}#post`,
+    'headline': post.value!.title,
+    'description': post.value!.description,
+    ...(post.value!.summary ? { abstract: post.value!.summary } : {}),
+    'image': { '@type': 'ImageObject', 'url': ogImage.value, 'width': 1200, 'height': 630 },
+    'datePublished': post.value!.date,
+    'dateModified': post.value!.updated ?? post.value!.date,
+    'inLanguage': locale.value,
+    'url': url.value,
+    'mainEntityOfPage': { '@type': 'WebPage', '@id': url.value },
+    'keywords': (post.value!.tags ?? []).join(', '),
+    'wordCount': (post.value!.rawbody ?? '').split(/\s+/).filter(Boolean).length,
+    'timeRequired': `PT${minutes.value}M`,
+    'author': { '@id': personId(siteUrl) },
+    'publisher': { '@id': personId(siteUrl) },
+    'isPartOf': { '@type': 'Blog', '@id': `${siteUrl}/${locale.value}/blog#blog` },
+    ...(translation.value ? { workTranslation: { '@id': `${siteUrl}${translation.value.path}#post` } } : {}),
+  },
+  breadcrumbSchema(siteUrl, [
+    { name: t('schema.home'), path: localePath('/') },
+    { name: t('blog.title'), path: localePath('/blog') },
+    { name: post.value!.title, path: post.value!.path },
+  ]),
+])
 
 // Reading progress bar
 const progress = ref(0)
@@ -97,6 +112,9 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
             <span class="author">Marcos Lebrón</span>
             <span class="meta">
               <time :datetime="post.date">{{ formatDate(post.date, locale) }}</time>
+              <template v-if="post.updated && post.updated !== post.date">
+                · <time :datetime="post.updated">{{ t('blog.updated', { date: formatDate(post.updated, locale) }) }}</time>
+              </template>
               · {{ t('blog.minRead', { n: minutes }) }}
               <template v-if="translation">
                 · <NuxtLink :to="translation.path" :hreflang="other">{{ t('nav.switchLanguage') }}</NuxtLink>
@@ -107,9 +125,22 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
         </div>
       </header>
 
+      <aside v-if="post.summary" class="summary" :aria-label="t('blog.summary')">
+        <span class="eyebrow">{{ t('blog.summary') }}</span>
+        <p>{{ post.summary }}</p>
+      </aside>
+
       <ContentRenderer :value="post" class="prose" />
 
       <footer class="end">
+        <div class="author-box">
+          <img src="/images/marcos-avatar-640.webp" width="292" height="640" alt="" loading="lazy" decoding="async">
+          <div>
+            <span class="eyebrow">{{ t('blog.author') }}</span>
+            <NuxtLink :to="localePath('/about')" class="author-name" rel="author">Marcos Lebrón</NuxtLink>
+            <p>{{ t('blog.authorBio') }}</p>
+          </div>
+        </div>
         <ShareBar :url="url" :title="post.title" />
         <NewsletterBlock />
       </footer>
@@ -153,6 +184,13 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
 .prose :deep(a) { color: var(--accent); }
 .prose :deep(strong) { color: var(--text); font-weight: 600; }
 
+.summary { margin: 0 0 40px; padding: 20px 24px; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 14px; background: var(--bg-elevated); display: flex; flex-direction: column; gap: 8px; }
+.summary p { margin: 0; font-size: 18px; line-height: 1.6; color: var(--text); }
+.author-box { display: flex; gap: 20px; align-items: center; padding: 20px 0; border-block: 1px solid var(--line); }
+.author-box img { width: 64px; height: 88px; object-fit: cover; object-position: top; border-radius: 12px; background: var(--wine); flex: none; }
+.author-box div { display: flex; flex-direction: column; gap: 4px; }
+.author-name { font-weight: 600; color: var(--text); text-decoration: none; }
+.author-box p { margin: 0; color: var(--text-soft); font-size: 15px; line-height: 1.5; }
 .end { display: flex; flex-direction: column; gap: 32px; margin-top: 48px; }
 .related { padding-top: 96px; }
 .related h2 { font-size: 44px; margin-bottom: 28px; }

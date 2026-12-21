@@ -12,7 +12,17 @@ export default defineNuxtConfig({
 
   devtools: { enabled: true },
 
-  css: ['~/assets/css/main.css'],
+  // Fonts are served from this site (no render-blocking request to Google Fonts).
+  css: [
+    '@fontsource/instrument-serif/400.css',
+    '@fontsource/instrument-serif/400-italic.css',
+    '@fontsource/inter-tight/400.css',
+    '@fontsource/inter-tight/500.css',
+    '@fontsource/inter-tight/600.css',
+    '@fontsource/jetbrains-mono/400.css',
+    '@fontsource/jetbrains-mono/500.css',
+    '~/assets/css/main.css',
+  ],
 
   app: {
     head: {
@@ -24,12 +34,6 @@ export default defineNuxtConfig({
         { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
         { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
-        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
-        {
-          rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap',
-        },
       ],
     },
   },
@@ -68,15 +72,17 @@ export default defineNuxtConfig({
     },
   },
 
-  // Old URLs from the previous site keep working.
-  routeRules: {
-    '/writing': { redirect: { to: '/en/blog', statusCode: 301 } },
-    '/writing/how-ai-changed-my-development-workflow': { redirect: { to: '/en/blog/how-ai-changed-my-development-workflow', statusCode: 301 } },
-    '/case-studies': { redirect: { to: '/en/blog', statusCode: 301 } },
-    '/case-studies/scalable-react-application': { redirect: { to: '/en/blog/designing-scalable-react-applications', statusCode: 301 } },
-    '/projects': { redirect: { to: '/en/projects', statusCode: 301 } },
-    '/projects/multi-tenant-saas-platform': { redirect: { to: '/en/projects/multi-tenant-saas-platform', statusCode: 301 } },
-    '/about': { redirect: { to: '/en/about', statusCode: 301 } },
+
+  // Every page is content, so it is rendered once at build time and served from the CDN.
+  // The crawler follows links (hreflang included), so a broken alternate fails the build.
+  // "/" stays dynamic: it redirects to /es or /en by browser language.
+  nitro: {
+    prerender: {
+      crawlLinks: true,
+      failOnError: true,
+      routes: ['/es', '/en', '/sitemap.xml', '/es/rss.xml', '/en/rss.xml', '/llms.txt', '/llms-full.txt'],
+      ignore: [/^\/$/],
+    },
   },
 
   compatibilityDate: '2024-04-03',

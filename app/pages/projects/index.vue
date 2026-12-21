@@ -4,6 +4,24 @@ const { t, locale } = useI18n()
 const { data: projects } = await useAsyncData(`projects-${locale.value}`, () =>
   queryCollection(projectsCollection(locale.value)).order('order', 'ASC').all(), { watch: [locale] })
 
+const { siteUrl } = useRuntimeConfig().public
+const localePath = useLocalePath()
+
+useJsonLd('page', () => [
+  {
+    '@type': 'CollectionPage',
+    'name': t('projects.title'),
+    'url': `${siteUrl}/${locale.value}/projects`,
+    'inLanguage': locale.value,
+    'isPartOf': { '@id': websiteId(siteUrl) },
+    'hasPart': (projects.value ?? []).map(p => ({ '@type': 'CreativeWork', 'name': p.title, 'url': `${siteUrl}${p.path}` })),
+  },
+  breadcrumbSchema(siteUrl, [
+    { name: t('schema.home'), path: localePath('/') },
+    { name: t('projects.title'), path: localePath('/projects') },
+  ]),
+])
+
 useSeoMeta({
   title: () => t('projects.title'),
   description: () => t('projects.lead'),

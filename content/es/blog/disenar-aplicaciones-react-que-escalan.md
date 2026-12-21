@@ -2,6 +2,7 @@
 title: Diseñar aplicaciones React que escalan
 description: Cómo pienso los límites entre componentes, el flujo de datos, el rendimiento y los sistemas frontend que se pueden mantener.
 date: 2026-03-24
+summary: "Una aplicación React escala por su estructura, no por React: límites claros entre componentes, un flujo de datos predecible con estados asíncronos explícitos y mejoras de rendimiento que vienen de la arquitectura (menos renderizados, división de código, carga diferida) y no de micro-optimizaciones."
 tags: [arquitectura, react]
 translationKey: scalable-react
 ---

@@ -22,8 +22,10 @@ const stats = computed(() => (tm('home.stats') as { value: unknown, label: unkno
 const featured = computed(() => posts.value?.[0])
 const rest = computed(() => posts.value?.slice(1) ?? [])
 
+// The tab and search title says who and what; the tagline stays in the H1 and share cards.
+useHead({ title: () => t('home.seoTitle'), titleTemplate: null })
+
 useSeoMeta({
-  title: () => t('home.title'),
   ogTitle: () => t('home.title'),
   ogDescription: () => t('home.lead'),
   description: () => t('home.lead'),
@@ -35,15 +37,14 @@ useSeoMeta({
     <section class="container hero">
       <div class="hero-text">
         <span class="eyebrow kicker"><span class="pulse" aria-hidden="true" />{{ t('site.role') }}</span>
-        <h1 class="headline" :aria-label="t('home.title')">
-          <span
-            v-for="(word, i) in headline"
-            :key="`${locale}-${i}`"
-            class="word"
-            :class="{ accent: i === 5, soft: i > 5 }"
-            :style="{ animationDelay: `${i * 0.08}s` }"
-            aria-hidden="true"
-          >{{ word }}</span>
+        <h1 class="headline">
+          <template v-for="(word, i) in headline" :key="`${locale}-${i}`">
+            <span
+              class="word"
+              :class="{ accent: i === 5, soft: i > 5 }"
+              :style="{ animationDelay: `${i * 0.08}s` }"
+            >{{ word }}</span>{{ i < headline.length - 1 ? ' ' : '' }}
+          </template>
         </h1>
         <p class="lead">{{ t('home.lead') }}</p>
         <div class="actions">
@@ -120,7 +121,7 @@ useSeoMeta({
 .pulse { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 10px; animation: pulse 2s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: .35; } }
 .headline { font-size: clamp(48px, 7.4vw, 100px); line-height: 1; letter-spacing: -0.015em; }
-.word { display: inline-block; margin-right: .22em; animation: rise .7s var(--ease-out) both; }
+.word { display: inline-block; animation: rise .7s var(--ease-out) both; }
 .word.accent { color: var(--accent); font-style: italic; }
 .word.soft { color: var(--text-muted); }
 .lead { margin: 0; max-width: 640px; font-size: 19px; color: var(--text-soft); animation: rise .7s var(--ease-out) .55s both; }

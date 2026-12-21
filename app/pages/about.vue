@@ -5,6 +5,24 @@ const localePath = useLocalePath()
 const { data: page } = await useAsyncData(`about-${locale.value}`, () =>
   queryCollection(pagesCollection(locale.value)).path(`/${locale.value}/about`).first(), { watch: [locale] })
 
+const { siteUrl } = useRuntimeConfig().public
+
+// The page that defines who Marcos is, for search engines and answer engines.
+useJsonLd('page', () => [
+  {
+    '@type': 'ProfilePage',
+    'url': `${siteUrl}/${locale.value}/about`,
+    'name': page.value?.title,
+    'inLanguage': locale.value,
+    'mainEntity': { '@id': personId(siteUrl) },
+    'isPartOf': { '@id': websiteId(siteUrl) },
+  },
+  breadcrumbSchema(siteUrl, [
+    { name: t('schema.home'), path: localePath('/') },
+    { name: page.value?.title ?? t('nav.about'), path: localePath('/about') },
+  ]),
+])
+
 useSeoMeta({
   title: () => page.value?.title ?? t('nav.about'),
   description: () => page.value?.description,

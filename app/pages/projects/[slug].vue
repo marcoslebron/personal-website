@@ -24,6 +24,26 @@ setI18nParams({
   [other]: { slug: translation.value ? slugOf(translation.value.path) : '' },
 })
 
+useJsonLd('page', () => [
+  {
+    '@type': 'CreativeWork',
+    'name': project.value!.title,
+    'description': project.value!.description,
+    'url': `${siteUrl}${project.value!.path}`,
+    'image': `${siteUrl}/og/${locale.value}/projects/${slugOf(project.value!.path)}.png`,
+    'inLanguage': locale.value,
+    'creator': { '@id': personId(siteUrl) },
+    ...(project.value!.kind ? { genre: project.value!.kind } : {}),
+    ...(project.value!.stack.length ? { keywords: project.value!.stack.join(', ') } : {}),
+    ...(project.value!.link ? { sameAs: project.value!.link } : {}),
+  },
+  breadcrumbSchema(siteUrl, [
+    { name: t('schema.home'), path: localePath('/') },
+    { name: t('projects.title'), path: localePath('/projects') },
+    { name: project.value!.title, path: project.value!.path },
+  ]),
+])
+
 useSeoMeta({
   title: () => project.value!.title,
   description: () => project.value!.description,

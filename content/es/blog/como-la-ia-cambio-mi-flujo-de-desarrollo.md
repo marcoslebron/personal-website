@@ -2,6 +2,7 @@
 title: Cómo la IA cambió mi flujo de desarrollo
 description: La forma práctica en que uso la IA para prototipar, depurar, escribir tests e iterar la arquitectura, sin bajar el listón de calidad.
 date: 2026-03-24
+summary: "Uso la IA como un multiplicador, no como un reemplazo: me ayuda sobre todo a crear primeras versiones, generar tests, acelerar refactors y depurar errores desconocidos. Todo lo que genera pasa la misma revisión que cualquier otro código, así que el criterio técnico importa más que antes, no menos."
 tags: [ia, flujo-de-trabajo]
 translationKey: ai-workflow
 ---
