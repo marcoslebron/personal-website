@@ -2,6 +2,7 @@
 title: How AI changed my development workflow
 description: The practical way I use AI for prototyping, debugging, testing, and architectural iteration.
 date: 2026-03-24
+summary: "I use AI as a force multiplier, not a replacement: it helps most with first implementations, test cases, refactors and unfamiliar errors. Everything it generates goes through the same review as any other code, so engineering judgment matters more than before, not less."
 tags: [ai, workflow]
 translationKey: ai-workflow
 ---

@@ -3,7 +3,9 @@ title: About
 description: Full-stack software engineer and AI engineer based in Santo Domingo.
 ---
 
-I'm Marcos Lebrón, a full-stack software engineer based in Santo Domingo, Dominican Republic. I've spent 9+ years building scalable applications and engineering platforms, always remote, always with production in mind.
+Marcos Lebrón is a full-stack software engineer and AI engineer based in Santo Domingo, Dominican Republic, and runs [CreativeXdev](/en/services), his AI and software studio.
+
+I've spent 9+ years building scalable applications and engineering platforms, always remote, always with production in mind.
 
 ## What I've done
 

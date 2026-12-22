@@ -21,6 +21,7 @@
     "theme": "Cambiar tema"
   },
   "home": {
+    "seoTitle": "Marcos Lebrón · Ingeniero de software full-stack e IA",
     "title": "Software que escala. IA que sirve. Lo que aprendo, en abierto.",
     "headline": [
       "Software",
@@ -75,7 +76,11 @@
     "related": "Sigue leyendo",
     "back": "Volver al blog",
     "empty": "Todavía no hay artículos aquí.",
-    "rss": "Suscribirse por RSS"
+    "rss": "Suscribirse por RSS",
+    "summary": "En resumen",
+    "updated": "Actualizado el {date}",
+    "author": "Sobre el autor",
+    "authorBio": "Ingeniero de software full-stack e ingeniero de IA en Santo Domingo. Llevo más de 9 años llevando plataformas SaaS y productos con IA a producción, y aquí comparto lo que aprendo."
   },
   "projects": {
     "title": "Proyectos",
@@ -191,5 +196,8 @@
       "message": "Mensajes",
       "diagram": "Diagramas"
     }
+  },
+  "schema": {
+    "home": "Inicio"
   }
 }

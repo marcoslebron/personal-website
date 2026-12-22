@@ -7,6 +7,33 @@ const { data: posts } = await useAsyncData(`blog-${locale.value}`, () =>
     .order('date', 'DESC')
     .all(), { watch: [locale] })
 
+const { siteUrl } = useRuntimeConfig().public
+const localePath = useLocalePath()
+
+useJsonLd('page', () => [
+  {
+    '@type': 'Blog',
+    '@id': `${siteUrl}/${locale.value}/blog#blog`,
+    'name': `${t('blog.title')} · Marcos Lebrón`,
+    'description': t('blog.lead'),
+    'url': `${siteUrl}/${locale.value}/blog`,
+    'inLanguage': locale.value,
+    'author': { '@id': personId(siteUrl) },
+    'isPartOf': { '@id': websiteId(siteUrl) },
+    'blogPost': (posts.value ?? []).map(p => ({
+      '@type': 'BlogPosting',
+      '@id': `${siteUrl}${p.path}#post`,
+      'headline': p.title,
+      'url': `${siteUrl}${p.path}`,
+      'datePublished': p.date,
+    })),
+  },
+  breadcrumbSchema(siteUrl, [
+    { name: t('schema.home'), path: localePath('/') },
+    { name: t('blog.title'), path: localePath('/blog') },
+  ]),
+])
+
 useSeoMeta({
   title: () => t('blog.title'),
   description: () => t('blog.lead'),

@@ -8,6 +8,29 @@ const { data: projects } = await useAsyncData(`services-projects-${locale.value}
     .limit(3)
     .all(), { watch: [locale] })
 
+const { siteUrl } = useRuntimeConfig().public
+const localePath = useLocalePath()
+
+useJsonLd('page', () => [
+  {
+    ...studioSchema(siteUrl, locale.value),
+    'description': t('services.pageLead'),
+    'email': 'lebron.marcos@gmail.com',
+    'hasOfferCatalog': {
+      '@type': 'OfferCatalog',
+      'name': t('services.pageTitle'),
+      'itemListElement': items.value.map(item => ({
+        '@type': 'Offer',
+        'itemOffered': { '@type': 'Service', 'name': item.title, 'description': item.text, 'provider': { '@id': studioId(siteUrl) } },
+      })),
+    },
+  },
+  breadcrumbSchema(siteUrl, [
+    { name: t('schema.home'), path: localePath('/') },
+    { name: t('services.pageTitle'), path: localePath('/services') },
+  ]),
+])
+
 useSeoMeta({
   title: () => t('services.pageTitle'),
   description: () => t('services.pageLead'),

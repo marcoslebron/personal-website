@@ -2,6 +2,7 @@
 title: Designing scalable React applications
 description: How I think about component boundaries, data flow, rendering performance, and maintainable frontend systems.
 date: 2026-03-24
+summary: "A React app scales because of its structure, not because of React: clear component boundaries, predictable data flow with explicit async states, and performance gains that come from architecture (fewer renders, code splitting, lazy loading) rather than micro-optimizations."
 tags: [architecture, react]
 translationKey: scalable-react
 ---

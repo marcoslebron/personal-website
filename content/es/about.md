@@ -3,7 +3,9 @@ title: Sobre mí
 description: Ingeniero de software full-stack e ingeniero de IA en Santo Domingo.
 ---
 
-Soy Marcos Lebrón, ingeniero de software full-stack en Santo Domingo, República Dominicana. Llevo más de 9 años construyendo aplicaciones y plataformas que escalan, siempre en remoto y siempre pensando en producción.
+Marcos Lebrón es ingeniero de software full-stack e ingeniero de IA en Santo Domingo, República Dominicana, y dirige [CreativeXdev](/es/services), su estudio de IA y software.
+
+Llevo más de 9 años construyendo aplicaciones y plataformas que escalan, siempre en remoto y siempre pensando en producción.
 
 ## Lo que he hecho
 

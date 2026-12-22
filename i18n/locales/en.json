@@ -21,6 +21,7 @@
     "theme": "Change theme"
   },
   "home": {
+    "seoTitle": "Marcos Lebrón · Full-Stack & AI Software Engineer",
     "title": "Software that scales. AI that's useful. What I learn, in the open.",
     "headline": [
       "Software",
@@ -75,7 +76,11 @@
     "related": "Keep reading",
     "back": "Back to the blog",
     "empty": "No posts here yet.",
-    "rss": "Subscribe via RSS"
+    "rss": "Subscribe via RSS",
+    "summary": "In short",
+    "updated": "Updated {date}",
+    "author": "About the author",
+    "authorBio": "Full-stack software engineer and AI engineer based in Santo Domingo. I've spent 9+ years taking SaaS platforms and AI products to production, and I share what I learn here."
   },
   "projects": {
     "title": "Projects",
@@ -191,5 +196,8 @@
       "message": "Messages",
       "diagram": "Diagrams"
     }
+  },
+  "schema": {
+    "home": "Home"
   }
 }
